@@ -1,0 +1,1 @@
+# Establish Stereo Display Settings

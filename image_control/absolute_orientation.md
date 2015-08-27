@@ -1,0 +1,1 @@
+# Image Control Stage 3: Absolute Orientation

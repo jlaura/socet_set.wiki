@@ -1,0 +1,1 @@
+#Determine Nadir-Most Image for Image Control
