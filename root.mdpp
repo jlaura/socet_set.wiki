@@ -4,3 +4,4 @@
 !INCLUDE "guestfacility.md"
 !INCLUDE "isis_and_ss.md"
 !INCLUDE "isis_preproc.md"
+!INCLUDE "workstation_setup.md"
