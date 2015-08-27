@@ -1,7 +1,7 @@
 1\.  [Disclaimers](#disclaimers)  
 2\.  [Guest Facility Log On Procedure](#guestfacilitylogonprocedure)  
 2.1\.  [SOCET SET (Windows) Workstation](#socetsetwindowsworkstation)  
-2.2\.  [ISIS (UNIX) Processing Machine astrovm-guest](#isisunixprocessingmachine:astrovm-guest)  
+2.2\.  [ISIS (UNIX) Processing Machine astrovm-guest](#isisunixprocessingmachineastrovm-guest)  
 3\.  [ISIS Machine and SOCET SET Workstation Interface for Guest Accounts](#isismachineandsocetsetworkstationinterfaceforguestaccounts)  
 4\.  [ISIS Pre-Processing Overview](#isispre-processingoverview)  
 4.1\.  [Create a working directory](#createaworkingdirectory)  
@@ -57,7 +57,7 @@ drawn from such information are the responsibility of the user.<a name="guestfac
     use the same password for Windows and UNIX login.
 
 
-<a name="isisunixprocessingmachine:astrovm-guest"></a>
+<a name="isisunixprocessingmachineastrovm-guest"></a>
 
 ## 2.2\. ISIS (UNIX) Processing Machine: astrovm-guest
 
