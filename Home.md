@@ -1,7 +1,7 @@
 1\.  [Disclaimers](#disclaimers)  
 2\.  [Guest Facility Log On Procedure](#guestfacilitylogonprocedure)  
 2.1\.  [SOCET SET (Windows) Workstation](#socetsetwindowsworkstation)  
-2.1.1\.  [ISIS (UNIX) Processing Machine: astrovm-guest](#isisunixprocessingmachine:astrovm-guest)  
+2.2\.  [ISIS (UNIX) Processing Machine: astrovm-guest](#isisunixprocessingmachine:astrovm-guest)  
 3\.  [ISIS Machine and SOCET SET Workstation Interface for Guest Accounts](#isismachineandsocetsetworkstationinterfaceforguestaccounts)  
 4\.  [ISIS Pre-Processing Overview](#isispre-processingoverview)  
 4.1\.  [Create a working directory](#createaworkingdirectory)  
@@ -46,14 +46,15 @@ drawn from such information are the responsibility of the user.<a name="guestfac
 1.  Press and hold the keys Ctrl Alt Del. A login screen will appear.
 2.  *Enter your Username*: .\\dpw-user**\#**
 
-	> Where **\#** is the last two digits of the igswzawg… number on each machine. See the ID label on the top of the Planar monitor associated with your workstation.
+	Where **\#** is the last two digits of the igswzawg… number on each machine. See the ID label on the top of the Planar monitor associated with your workstation.
 	
 3.   *Enter your Password*: We will provide you the password. You will
     use the same password for Windows and UNIX login.
 
+
 <a name="isisunixprocessingmachine:astrovm-guest"></a>
 
-### 2.1.1\. ISIS (UNIX) Processing Machine: astrovm-guest
+## 2.2\. ISIS (UNIX) Processing Machine: astrovm-guest
 
 1.  Open a PuTTY Session from the Windows Start Menu.
 
@@ -225,7 +226,7 @@ hi4socet.pl requires the image cub list as input. Commands to generate this list
 
 <a name="processimagesforimport"></a>
 
-##4.7\. Process images for import
+## 4.7\. Process images for import
 
 Commands to run hi4socet.pl are:
 
