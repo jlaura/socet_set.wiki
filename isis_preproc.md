@@ -109,7 +109,7 @@ hi4socet.pl requires the image cub list as input. Commands to generate this list
 > ls \*.cub > cube_list
 ```
 
-##Process images for import
+## Process images for import
 
 Commands to run hi4socet.pl are:
 
