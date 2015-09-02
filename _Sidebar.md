@@ -1,4 +1,4 @@
 * [[Home]]
-* [About](../about.md)
+* [[About]]
 * [[Tutorials]]
 	* [[HiRISE]]
