@@ -116,7 +116,7 @@ drawn from such information are the responsibility of the user.<a name="guestfac
     the same two digits as at the end of the igswzawg…number on
     each machine.
     
-![](media/image2.png)
+![](./media/image2.png)
 <a name="isismachineandsocetsetworkstationinterfaceforguestaccounts"></a>
 
 #3\. ISIS Machine and SOCET SET Workstation Interface for Guest Accounts
