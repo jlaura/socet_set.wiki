@@ -113,4 +113,4 @@ The reference latitude and longitude coordinates can be found in the SOCET SET p
 	
 3. Select `File > Exit`.
 	
-	![](media/image36.png)
+	![](media/image36.png)**

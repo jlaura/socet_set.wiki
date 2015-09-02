@@ -1,4 +1,4 @@
-* [Home](home.md)
+* [Home](Home.md)
 * [About](about.md)
 * [Tutorials](tutorials.md)
-	* [HiRISE](hirise.md) 	 
+	* [HiRISE](HiRISE.md) 	 
