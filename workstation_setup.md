@@ -21,14 +21,14 @@ the orientation of the beam splitter relative to the two display
 monitors. If the display appears “de-focused” it is necessary to make
 these adjustments before the measurement process is begun, in order to
 reduce the eye strain associated with the stereo viewing process.
-
+![](media/image11.png)
 ## Starting SOCET SET
 
 The very first step is to locate the following icon on the Windows
 Desktop. Double click on this icon to start SOCET SET, and wait until
 all components are activated.
 
-![](media/image11.png)
+![](media/image12.png)
 
 ## Status Message Window
 
@@ -37,10 +37,10 @@ lower left corner of the console monitor.) This window captures status
 messages and error messages issued by SOCET SET, and is helpful to have
 open at all times.
 
-![](media/image12.png)
+![](media/image13.png)
 
 If the Status Message window did not come up, do the following:
 
-From the SOCET SET menu bar, select “Tools” &gt; “Status Message”.
+From the SOCET SET menu bar, select `Tools > Status Message`.
 
-![](media/image13.png)
+![](media/image14.png)

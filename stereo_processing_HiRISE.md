@@ -1,5 +1,5 @@
 !TOC
-!INCLUDE "general/disclaimers.md"
+!INCLUDE "disclaimers.md"
 !INCLUDE "guestfacility.md"
 !INCLUDE "isis_and_ss.md"
 !INCLUDE "isis_preproc.md"

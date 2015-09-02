@@ -80,13 +80,13 @@ to check for jitter:
 
 The relative oscillation of the RegLine-FromLine difference gives an indication of the jitter in pixels, as shown in Figure 2.
 
-![](media/image8.png)
+![](media/image9.png)
 *Figure 2. hijitreg flat file imported into excel, and Regline
 -Fromline calculated (see the red field)*
 
 Evaluate the relative magnitude of the plot– not the absolute value of RegLine-FromLine, to determine the amount of jitter. Jitter that is less than 2 pixels is very workable, as in the example shown in Figure 3.
 
-![](media/image9.emf)
+![](media/image10.png)
 *Figure 3. Example plot of acceptable jitter.*
 
 If the overall jitter is between 2 - 3 pixels, you *may* have problems. At 4 pixels, you will *definitely* have problems.
