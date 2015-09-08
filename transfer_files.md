@@ -15,14 +15,14 @@ If your plans are to control the stereo pair to MOLA, you will also need the fol
 It is strongly recommended that the `*.raw`, `*keywords.lis` and `campt*.prt` files (items 1, 2 and 3 from the above list) be copied into a subfolder named ISIS in the project’s images folder on the SOCET SET machine (e.g., `E:\\IMAGES\\<ProjectName>\\ISIS`), and the MOLA data files (items 4 and 5, above) be copied into the project’s data folder (e.g., `D:\\DATA\\<ProjectName>`).
 
 ## File Transfer for Guest Facility Users
-### Create ISIS subfolder under E:\\IMAGES\\<ProjectName>
+### Create ISIS subfolder
 
 1. Bring up Windows Explorer and navigate to `E:\\IMAGES\\<ProjectName>`.
 2. Create a folder in `E:\\IMAGES\\<ProjectName>` and name it ISIS.
 
 ![](media/image36.png)
 
-### Transfer Images and Keywords files into `E:\\IMAGES\\<ProjectName>\\ISIS`
+### Transfer Images and Keywords Files
 
 1. Navigate into `E:\\IMAGES\\<ProjectName>\\ISIS`.
 2. Open a second Windows Explorer window, and navigate into `Z:\\<ProjectName>\\<image>`.

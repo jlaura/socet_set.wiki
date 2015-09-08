@@ -1,4 +1,4 @@
-#Image Control Stage 1: Relative Orientation
+#Image Control Stage 1 - Relative Orientation
 
 
 In the Relative Orientation stage we will remove the Y-parallax between the stereo images. Y-parallax is separation of the stereo images in the Y (up-and-down) direction.

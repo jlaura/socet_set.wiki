@@ -11,7 +11,7 @@
     use the same password for Windows and UNIX login.
 
 
-## ISIS (UNIX) Processing Machine: astrovm-guest
+## ISIS (UNIX) Processing Machine (astrovm-guest)
 
 1.  Open a PuTTY Session from the Windows Start Menu.
 

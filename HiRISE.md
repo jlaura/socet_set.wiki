@@ -1,7 +1,7 @@
 1\.  [Disclaimers](#disclaimers)  
 2\.  [Guest Facility Log On Procedure](#guestfacilitylogonprocedure)  
 2.1\.  [SOCET SET (Windows) Workstation](#socetsetwindowsworkstation)  
-2.2\.  [ISIS (UNIX) Processing Machine: astrovm-guest](#isisunixprocessingmachine:astrovm-guest)  
+2.2\.  [ISIS (UNIX) Processing Machine (astrovm-guest)](#isisunixprocessingmachineastrovm-guest)  
 3\.  [ISIS Machine and SOCET SET Workstation Interface for Guest Accounts](#isismachineandsocetsetworkstationinterfaceforguestaccounts)  
 4\.  [ISIS Pre-Processing Overview](#isispre-processingoverview)  
 4.1\.  [Create a working directory](#createaworkingdirectory)  
@@ -28,8 +28,8 @@
 7\.  [Load Project](#loadproject)  
 8\.  [Transfer Files to SOCET SET Workstation](#transferfilestosocetsetworkstation)  
 8.1\.  [File Transfer for Guest Facility Users](#filetransferforguestfacilityusers)  
-8.1.1\.  [Create ISIS subfolder under E:\\IMAGES\\<ProjectName>](#createisissubfolderundere:\\images\\<projectname>)  
-8.1.2\.  [Transfer Images and Keywords files into `E:\\IMAGES\\<ProjectName>\\ISIS`](#transferimagesandkeywordsfilesinto`e:\\images\\<projectname>\\isis`)  
+8.1.1\.  [Create ISIS subfolder](#createisissubfolder)  
+8.1.2\.  [Transfer Images and Keywords Files](#transferimagesandkeywordsfiles)  
 8.1.3\.  [Transfer MOLA Data](#transfermoladata)  
 9\.  [Import Pushbroom/Linescanner Images](#importpushbroom/linescannerimages)  
 10\.  [Load Images](#loadimages)  
@@ -44,7 +44,7 @@
 15\.  [Setup of Extraction Cursor For Beginners](#setupofextractioncursorforbeginners)  
 16\.  [Determine Nadir-Most Image for Image Control](#determinenadir-mostimageforimagecontrol)  
 17\.  [Image Control Overview and Naming Convention](#imagecontroloverviewandnamingconvention)  
-18\.  [Image Control Stage 1: Relative Orientation](#imagecontrolstage1:relativeorientation)  
+18\.  [Image Control Stage 1 - Relative Orientation](#imagecontrolstage1-relativeorientation)  
 18.1\.  [Multi-Sensor Triangulation Setup](#multi-sensortriangulationsetup)  
 18.2\.  [Tie Point Distribution](#tiepointdistribution)  
 18.3\.  [Interactive Point Measurement Setup](#interactivepointmeasurementsetup)  
@@ -53,7 +53,7 @@
 18.6\.  [Point Re-Measurement Process](#pointre-measurementprocess)  
 18.7\.  [Re-Load Images](#re-loadimages)  
 18.8\.  [Backup Relative Orientation Results](#backuprelativeorientationresults)  
-19\.  [Image Control Stage 2: Vertical Adjustment to MOLA](#imagecontrolstage2:verticaladjustmenttomola)  
+19\.  [Image Control Stage 2 - Vertical Adjustment to MOLA](#imagecontrolstage2-verticaladjustmenttomola)  
 19.1\.  [Update Tie Points to Vertical (Z) Control](#updatetiepointstoverticalzcontrol)  
 19.2\.  [Restore Original (A-priori) Support Files](#restoreoriginala-priorisupportfiles)  
 19.3\.  [Bundle Adjustment](#bundleadjustment-1)  
@@ -61,7 +61,7 @@
 19.5\.  [Point Re-Measurement Process](#pointre-measurementprocess-1)  
 19.6\.  [Re-Load Images](#re-loadimages-1)  
 19.7\.  [Backup Vertical Adjustment Results](#backupverticaladjustmentresults)  
-20\.  [Image Control Stage 3: Absolute Orientation](#imagecontrolstage3:absoluteorientation)  
+20\.  [Image Control Stage 3 - Absolute Orientation](#imagecontrolstage3-absoluteorientation)  
 20.1\.  [Overview](#overview)  
 20.2\.  [Evaluate MOLA Tracks for Horizontal (XYZ) Control](#evaluatemolatracksforhorizontalxyzcontrol)  
 20.3\.  [Determine Horizontal Control Point](#determinehorizontalcontrolpoint)  
@@ -170,9 +170,9 @@ drawn from such information are the responsibility of the user.<a name="guestfac
     use the same password for Windows and UNIX login.
 
 
-<a name="isisunixprocessingmachine:astrovm-guest"></a>
+<a name="isisunixprocessingmachineastrovm-guest"></a>
 
-## 2.2\. ISIS (UNIX) Processing Machine: astrovm-guest
+## 2.2\. ISIS (UNIX) Processing Machine (astrovm-guest)
 
 1.  Open a PuTTY Session from the Windows Start Menu.
 
@@ -185,7 +185,7 @@ drawn from such information are the responsibility of the user.<a name="guestfac
     the same two digits as at the end of the igswzawg…number on
     each machine.
     
-![](hirise/media/image2.png)
+![](media/image2.png)
 <a name="isismachineandsocetsetworkstationinterfaceforguestaccounts"></a>
 
 #3\. ISIS Machine and SOCET SET Workstation Interface for Guest Accounts
@@ -622,18 +622,18 @@ It is strongly recommended that the `*.raw`, `*keywords.lis` and `campt*.prt` fi
 <a name="filetransferforguestfacilityusers"></a>
 
 ## 8.1\. File Transfer for Guest Facility Users
-<a name="createisissubfolderundere:\\images\\<projectname>"></a>
+<a name="createisissubfolder"></a>
 
-### 8.1.1\. Create ISIS subfolder under E:\\IMAGES\\<ProjectName>
+### 8.1.1\. Create ISIS subfolder
 
 1. Bring up Windows Explorer and navigate to `E:\\IMAGES\\<ProjectName>`.
 2. Create a folder in `E:\\IMAGES\\<ProjectName>` and name it ISIS.
 
 ![](media/image36.png)
 
-<a name="transferimagesandkeywordsfilesinto`e:\\images\\<projectname>\\isis`"></a>
+<a name="transferimagesandkeywordsfiles"></a>
 
-### 8.1.2\. Transfer Images and Keywords files into `E:\\IMAGES\\<ProjectName>\\ISIS`
+### 8.1.2\. Transfer Images and Keywords Files
 
 1. Navigate into `E:\\IMAGES\\<ProjectName>\\ISIS`.
 2. Open a second Windows Explorer window, and navigate into `Z:\\<ProjectName>\\<image>`.
@@ -940,9 +940,9 @@ Project Backup Folders will be named as follows:
 1. `<ProjectName>_Original` – Stores the original (a-priori) image support files.
 2. `<ProjectName>_Relative` – Stores the result of the Relative Orientation
 3. `<ProjectName>_Relative_VerticalControl` – Stores the result of the Vertical Adjustment
-4. `<ProjectName>_ Absolute_XYZ_Control` – Stores the result of the Absolute Orientation<a name="imagecontrolstage1:relativeorientation"></a>
+4. `<ProjectName>_ Absolute_XYZ_Control` – Stores the result of the Absolute Orientation<a name="imagecontrolstage1-relativeorientation"></a>
 
-#18\. Image Control Stage 1: Relative Orientation
+#18\. Image Control Stage 1 - Relative Orientation
 
 
 In the Relative Orientation stage we will remove the Y-parallax between the stereo images. Y-parallax is separation of the stereo images in the Y (up-and-down) direction.
@@ -1399,9 +1399,9 @@ of tie points.
 
 4.  Press `Backup`.
 
-    ![](media/image164.png)<a name="imagecontrolstage2:verticaladjustmenttomola"></a>
+    ![](media/image164.png)<a name="imagecontrolstage2-verticaladjustmenttomola"></a>
 
-# 19\. Image Control Stage 2: Vertical Adjustment to MOLA
+# 19\. Image Control Stage 2 - Vertical Adjustment to MOLA
 <a name="updatetiepointstoverticalzcontrol"></a>
 
 ## 19.1\. Update Tie Points to Vertical (Z) Control
@@ -1889,9 +1889,9 @@ images to MOLA.
 
 4.  Press `Backup`.
 
-    ![](media/image239.png)<a name="imagecontrolstage3:absoluteorientation"></a>
+    ![](media/image239.png)<a name="imagecontrolstage3-absoluteorientation"></a>
 
-# 20\. Image Control Stage 3: Absolute Orientation
+# 20\. Image Control Stage 3 - Absolute Orientation
 <a name="overview"></a>
 
 ## 20.1\. Overview
@@ -3517,12 +3517,7 @@ editing are in a GRID format, meaning that the posts are in a
 regularly spaced grid pattern. A TIN is an irregularly spaced
 framework of posts. Unique editing tools are available once a defined area is temporarily converted into a TIN. Use this edit feature for terrain that is complicated and requires high DTM accuracy.
 
-![](media/image468.png) TIN editing mouse button functions to remember:
-Toggle cursor and delineate a polygon (left mouse button).
-Accept polygon (right mouse button) to start the area tool.
-Pick/Move Post = Left mouse button
-Delete Post = Middle mouse button
-New Post = Right mouse button
+![](media/image468.png) TIN editing mouse button functions to remember:Toggle cursor and delineate a polygon (left mouse button).Accept polygon (right mouse button) to start the area tool.Pick/Move Post = Left mouse buttonDelete Post = Middle mouse buttonNew Post = Right mouse button
 
 The first step is to click the highlighted icon. The following window will open. Draw a polygon around an area to be edited, as requested.
 

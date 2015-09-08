@@ -1,4 +1,4 @@
-# Image Control Stage 2: Vertical Adjustment to MOLA
+# Image Control Stage 2 - Vertical Adjustment to MOLA
 ## Update Tie Points to Vertical (Z) Control
 
 Utility “Add Vertical Control” adds elevation information based on MOLA

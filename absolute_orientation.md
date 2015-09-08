@@ -1,4 +1,4 @@
-# Image Control Stage 3: Absolute Orientation
+# Image Control Stage 3 - Absolute Orientation
 ## Overview
 
 The objective of this stage is to better align the stereo model to the
