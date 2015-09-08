@@ -185,7 +185,7 @@ drawn from such information are the responsibility of the user.<a name="guestfac
     the same two digits as at the end of the igswzawg…number on
     each machine.
     
-![](media/image2.png)
+![](hirise/media/image2.png)
 <a name="isismachineandsocetsetworkstationinterfaceforguestaccounts"></a>
 
 #3\. ISIS Machine and SOCET SET Workstation Interface for Guest Accounts
@@ -3517,7 +3517,12 @@ editing are in a GRID format, meaning that the posts are in a
 regularly spaced grid pattern. A TIN is an irregularly spaced
 framework of posts. Unique editing tools are available once a defined area is temporarily converted into a TIN. Use this edit feature for terrain that is complicated and requires high DTM accuracy.
 
-![](media/image468.png) TIN editing mouse button functions to remember:Toggle cursor and delineate a polygon (left mouse button).Accept polygon (right mouse button) to start the area tool.Pick/Move Post = Left mouse buttonDelete Post = Middle mouse buttonNew Post = Right mouse button
+![](media/image468.png) TIN editing mouse button functions to remember:
+Toggle cursor and delineate a polygon (left mouse button).
+Accept polygon (right mouse button) to start the area tool.
+Pick/Move Post = Left mouse button
+Delete Post = Middle mouse button
+New Post = Right mouse button
 
 The first step is to click the highlighted icon. The following window will open. Draw a polygon around an area to be edited, as requested.
 
