@@ -10,36 +10,37 @@ In this section, we describe step-by-step procedures that are executed within IS
 Create a working directory on your ISIS machine for image processing.
 It is recommended that the working directory be named to represent the
 project/area you are working on. We will refer to the working
-directory as &lt;ProjectName&gt; from this point on in this tutorial.
+directory as `<ProjectName>` from this point on in this tutorial.
 The UNIX command to create the directory is:
 
 `mkdir <ProjectName>`
 
-*Note: The &lt; and &gt; characters surrounding ProjectName is syntax for a variable name and not part of the command.*
+*Note: The `<` and `>` characters surrounding ProjectName is syntax for a variable name and not part of the command.*
 
 ## Create image subdirectories
 
-Under &lt;ProjectName&gt;, create separate directories for each imageto process (&lt;imgdir&gt;). We suggest that &lt;imgdir&gt; be the
+Under `<ProjectName>`, create separate directories for each imageto process (`<imgdir>`). We suggest that `<imgdir>` be the
 image name, e.g., PSP\_001714\_1415. UNIX commands are:
 
-```
-> cd <ProjectName>
-> mkdir <imgdir1>
-> mkdir <imgdir2>
-```
+	$ cd <ProjectName>
+	$ mkdir <imgdir1>
+	$ mkdir <imgdir2>
 
 ## Download the images
 
 *NOTE: This requires special permission and an account on PIRL.*
 
-Download the RED balanced cubes (\*RED\*.balance.cub) into each &lt; ProjectName&gt;/&lt;imgdir&gt; directory, as in the following examples.
+Download the RED balanced cubes (\*RED\*.balance.cub) into each `< ProjectName/<imgdir>` directory, as in the following examples.
 
-`> cd <ProjectName><imgdir>`
+	$ cd <ProjectName><imgdir>`
 
 1.  rsync balanced cubes as follows:
-`> rsync -rltvz hisync.lpl.arizona.edu::hirise_data/HiStitch/ESP/<ORB_dir>/<ESP_dir>/\*RED*\.cub`
+		
+		$ rsync -rltvz hisync.lpl.arizona.edu::hirise_data/HiStitch/ESP/<ORB_dir>/<ESP_dir>/\*RED*\.cub
+		
 2.  rysnc color cubes as follows:
-`rsync -rltvz hisync.lpl.arizona.edu::hirise_data/HiColorNorm/ESP/<ORB_dir>/<ESP\_dir>/\*COLOR*\.cub`
+
+		$ rsync -rltvz hisync.lpl.arizona.edu::hirise_data/HiColorNorm/ESP/<ORB_dir>/<ESP_dir>/\*COLOR*\.cub
 
 ## Image Quality Evaluation
 
@@ -51,13 +52,13 @@ Use the ISIS program *qview* to display the cubes before processing, and examine
 
 2.  Initiate the current ISIS release as follows:
 	
-	`> setisis isis3`
+		$ setisis isis3
 
 3.  Then enter the qview command as follows:
 
-	`> qview <image_id>.balance.cub`
+		$ qview <image_id>.balance.cub
 
-![](media/image8.png)
+![](media/image4.png)![](media/image5.png)
 *Figure 1. Examples of noise and haze that may cause matcher problems*	
 
 ## High Frequency Jitter Evaluation
@@ -72,7 +73,7 @@ Use the ISIS program *qview* to display the cubes before processing, and examine
 Once we have the flatfile in place, the following steps can be executed
 to check for jitter:
 
--   *Bring &lt;output\_flat\_file&gt; into MS EXCEL*
+-   *Bring `<output\_flat\_file>` into MS EXCEL*
 
 -   *Calculate the difference of RegLine-FromLine*
 
@@ -80,18 +81,18 @@ to check for jitter:
 
 The relative oscillation of the RegLine-FromLine difference gives an indication of the jitter in pixels, as shown in Figure 2.
 
-![](media/image9.png)
+![](media/image6.png)
 *Figure 2. hijitreg flat file imported into excel, and Regline
 -Fromline calculated (see the red field)*
 
 Evaluate the relative magnitude of the plot– not the absolute value of RegLine-FromLine, to determine the amount of jitter. Jitter that is less than 2 pixels is very workable, as in the example shown in Figure 3.
 
-![](media/image10.png)
+![](media/image7.png)
 *Figure 3. Example plot of acceptable jitter.*
 
 If the overall jitter is between 2 - 3 pixels, you *may* have problems. At 4 pixels, you will *definitely* have problems.
 
-If the jitter and image quality are acceptable, create a listing of *RED*.balance.cub files in &lt;ProjectName&gt;/&lt;imgdir&gt; and then run hi4socet.pl (details below). hi4socet.pl performs ISIS3  processing on HiRISE RED CCDs to generate a \*.raw and a \*\_keywords.lis file for transfer to your SOCET SET workstation. Specifically, hi4socet.pl:
+If the jitter and image quality are acceptable, create a listing of *RED*.balance.cub files in `<ProjectName>`/`<imgdir>` and then run hi4socet.pl (details below). hi4socet.pl performs ISIS3  processing on HiRISE RED CCDs to generate a \*.raw and a \*\_keywords.lis file for transfer to your SOCET SET workstation. Specifically, hi4socet.pl:
 
 1. creates a 32-bit noproj'ed mosaic of the CCDs
 2. converts the 32-bit mosaic to 8-bit and reports the stretch pairs used for the conversion to \*\_STRETCH\_PAIRS.lis
@@ -132,8 +133,8 @@ latitude and positive East longitude system.
 Based on the stereo coverage on a HiRISE (or MRO CTX) stereo pair, PERL
 script *hidata4socet.pl* will run ISIS3 and PEDR programs to generate
 the needed MOLA DEM and MOLA track files, along with a statistics files
-needed for the creation of &lt;ProjectName&gt; in SOCET SET. Simply run
-*hidata4socet.pl* within working directory &lt;ProjectName&gt; as
+needed for the creation of `<ProjectName>` in SOCET SET. Simply run
+*hidata4socet.pl* within working directory `<ProjectName>` as
 follows:
 
 ```
@@ -144,23 +145,23 @@ follows:
 Where: 
 
 * ProjectName = Name of the SOCET SET project
-* &lt;imgdir1&gt;/&lt;noproj\_img1&gt; = First noproj'ed image of a stereo pair
-* &lt;imgdir2&gt;/&lt;noproj\_img2&gt; = Second noproj'ed image of a stereo pair
+* `<imgdir1>`/`<noproj\_img1>` = First noproj'ed image of a stereo pair
+* `<imgdir2>`/`<noproj\_img2>` = Second noproj'ed image of a stereo pair
 
 The output products of hidata4socetl.pl are as follows:
 
 1. A MOLA DEM as an ISIS3 cube and an ascii ARC Grid. The MOLA DEM will
-be stored in &lt;ProjectName&gt;/MOLA\_DEM and named
-&lt;ProjectName&gt;\_mola.cub and &lt;ProjectName&gt;\_mola.asc.
+be stored in `<ProjectName>`/MOLA\_DEM and named
+`<ProjectName>`\_mola.cub and `<ProjectName>`\_mola.asc.
 
 2. The MOLA track data as a Shapefile and a table file. The track data
-will be stored in &lt;ProjectName&gt;/MOLA\_TRACKS. Shapefile will be
-named &lt;ProjectName&gt;Z.shp. The table file will be named
-&lt;ProjectName&gt;.tab. (Other miscellaneous files will also be stored
-in &lt;ProjectName&gt;/MOLA\_TRACKS, but are not directly used in the
+will be stored in `<ProjectName>`/MOLA\_TRACKS. Shapefile will be
+named `<ProjectName>`Z.shp. The table file will be named
+`<ProjectName>`.tab. (Other miscellaneous files will also be stored
+in `<ProjectName>`/MOLA\_TRACKS, but are not directly used in the
 stereo processing.)
 
 3. A file listing the geographic reference point coordinate and
 elevation range of the stereo-overlap area. This file will be named
-&lt;ProjectName&gt;\_SS\_statistics.lis, and located in
-&lt;ProjectName&gt;.
+`<ProjectName>`\_SS\_statistics.lis, and located in
+`<ProjectName>`.

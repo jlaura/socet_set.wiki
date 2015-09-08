@@ -40,26 +40,26 @@ NOTE:
 1.  From the SOCET SET menu bar, select `Extraction > Feature >
     Feature Extraction`.
 
-    ![](media/image180.png)
+    ![](../media/image240.png)
 
 2.  From the Feature Extraction window select `File > Open FDB…`.
 
-    ![](media/image181.png)
+    ![](../media/image241.png)
 
 3.  Select `<ProjectName>_mola_tracks`, and press `OK`.
 
-    ![](media/image182.png)
+    ![](../media/image242.png)
 
 4.  Make sure Auto-Draw is on. Press the `Auto-Draw` icon until it
     appears in a depressed state.
 
-    ![](media/image183.png)
+    ![](../media/image243.png)
 
 5.  Using the Zoom In or Zoom out buttons on the TopoMouse, set the Zoom
     Level to 16:1 in order to have an overview of the relief of the
     tracks and the relief in the stereo model.
 
-    ![](media/image184.png)
+    ![](../media/image244.png)
 
 6.  Roam the stereo model to discern if horizontal movement of the
     stereo images would better align the stereo model to the altimetry
@@ -67,7 +67,7 @@ NOTE:
 
     > Note: The images loaded must be from the Vertical Alignment solution so that the tracks are closer to the stereo surface vertically.
 
-    ![](media/image185.png)
+    ![](../media/image245.png)
 
 7.  **If no trend in terrain shift can be identified, then the Image
     Control process is complete. Close the Feature Extraction window,
@@ -91,13 +91,13 @@ as follows:
     store the coordinates of the MOLA Track point to be used for
     XYZ control.)
 
-    ![](media/image186.png)
+    ![](../media/image246.png)
 
 4.  On the View1 (stereo display window), press the `Refresh Graphics`
     icon to remove the anchor point drawn by Coordinate Measurement.
     Wait for the MOLA Tracks to re-draw.
 
-    ![](media/image187.png)
+    ![](../media/image247.png)
 
 5.  In the Feature Extraction window, hold the Edit icon down to display
     a menu of available `Edit Tools`. Select the `Select` tool.
@@ -106,24 +106,24 @@ as follows:
     seen in a depressed state. The extraction cursor on the stereo
     display has also changed in color to white.
 
-    ![](media/image188.png)
+    ![](../media/image248.png)
 
 6.  Move the extraction cursor close to the MOLA Track point of interest
     (i.e., the one that is correlated with a feature in the
     stereo model.) Zoom to 1:1 and refine the placement of the
     extraction cursor if needed.
 
-    ![](media/image189.png)
+    ![](../media/image249.png)
 
 7.  Press the Left Mouse button on the TopoMouse to select the
     track point.
 
-    ![](media/image190.png)
+    ![](../media/image250.png)
 
     The extraction cursor will jump to the MOLA Track point, and the
     selected track point will be displayed as white.
 
-    ![](media/image191.png)
+    ![](../media/image251.png)
 
 8.  **DO NOT MOVE THE TOPOMOUSE**. (If you think you moved it, re-select
     the track point before proceeding.) On the Coordinate Measurement
@@ -131,51 +131,51 @@ as follows:
     latitude and elevation of the selected MOLA track point in the
     report section of the Coordinate Measurement window.
 
-    ![](media/image192.png)
+    ![](../media/image252.png)
 
 9.  On the Coordinate Measurement Tool window, select “Options” >
     “Move To Point”.
 
-    ![](media/image193.png)
+    ![](../media/image253.png)
 
     The `Move To Point` window will appear, populated with the
     coordinates of the MOLA Track point.
 
-    ![](media/image194.png)
+    ![](../media/image254.png)
 
 ## Absolute Orientation Setup
 
 1.  From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/image255.png)
 
 2.  Select `File > Save Triangulation File As…` in the Automated
     Triangulation window.
 
-    ![](media/image160.png)
+    ![](../media/image256.png)
 
 3.  In the pop-up window, enter `<ProjectName>_Abs_XYZ_Ctrl`, and
     press `OK`.
 
-    ![](media/image195.png)
+    ![](../media/image257.png)
 
 4.  Press `Setup` on the Automated Triangulation window. We will be
     setting up image parameters for an Absolute Orientation (where both
     images will be allowed to adjust.)
 
-    ![](media/image196.png)
+    ![](../media/image258.png)
 
 5.  In the Setup window, select the oblique image of the stereo pair,
     and press `Image Data…`.
 
-    ![](media/image197.png)
+    ![](../media/image259.png)
 
 6.  Insure the Adjustable Image Parameters are as shown, Press the radio
     button for `All Images`, and then press `OK`. (These adjustable
     parameters will be copied to the nadir-most image.)
 
-	![](media/image198.png)
+	![](../media/image260.png)
 
  	| Parameter | Accuracy |
  	|-----------|----------|
@@ -192,34 +192,34 @@ as follows:
 1.  Press `Interactive Point Measurement` on the Automated
     Triangulation window.
 
-    ![](media/image199.png)
+    ![](../media/image261.png)
 
 2.  Press `Settings` in the Interactive Point Measurement (IPM) window.
 
-    ![](media/image200.png)
+    ![](../media/image262.png)
 
 3.  In the Settings for IPM window, make sure the `Auto Img List` box is
     checked, then press `Close`.
 
-    ![](media/image106.png)
+    ![](../media/image263.png)
 
 4.  Right Click in the Point ID field, and Select `Add` in the
     pop-up window.
 
-    ![](media/image201.png)
+    ![](../media/image264.png)
 
 5.  IPM will automatically scroll to the bottom of the list to where the
     new point is added. Double left-click on the Point ID of the new
     point to enable editing the default id. Replace the current id
     (e.g., 16) with XYZ and press the enter key.
 
-    ![](media/image202.png)
+    ![](../media/image265.png)
 
 6.  For this new point, click on its Type field (i.e., the box that says
     Z Ctrl) to bring up the Point Type Options. Select `XYZ Ctrl` from
     the list of options.
 
-    ![](media/image203.png)
+    ![](../media/image266.png)
 
 7.  From the Move To Point window, Copy the Longitude, Latitude and
     Elevation coordinates, and Paste them into the Coordinates fields
@@ -227,19 +227,19 @@ as follows:
     (Alternatively, you can copy the captured coordinates listed in the
     Coordinate Measurement window.)
 
-    ![](media/image204.png)
+    ![](../media/image267.png)
 
 8.  Set the Accuracy values for the Longitude, Latitude and Z
     coordinates to 1 meter each. (We are going to hold to this
     coordinate tightly.)
 
-    ![](media/image205.png)
+    ![](../media/image268.png)
 
 9.  On the Move To Point window, press `Move To Point`. This will move
     the extraction cursor to the location of the selected MOLA
     Track point. (The selected track point will still be colored white.)
 
-    ![](media/image206.png)
+    ![](../media/image269.png)
 
 10. Place the extraction cursor on the feature in the stereo model you
     want to correlate with the selected track point. (Make sure the
@@ -250,27 +250,27 @@ as follows:
     to correlate with the track point (the center of the yellow
     extraction cursor).
 
-    ![](media/image207.png)
+    ![](../media/image270.png)
 
 11. In the IPM window, lock the Left image by checking the Lock box.
 
-    ![](media/image112.png)
+    ![](../media/image271.png)
 
 12. Refine the parallax removal (at ground level) by moving the Right
     image only. In other words, put the dot on the ground.
 
 13. Press `Sample` on the IPM window to collect the point measurement.
 
-    ![](media/image117.png)
+    ![](../media/image272.png)
 
 14. Press `Save` on the IPM window to write the measurement to disk.
     Then press `Close`.
 
-    ![](media/image208.png)
+    ![](../media/image273.png)
 
 15. Select `File > Exit` on the Automated Triangulation window.
 
-    ![](media/image209.png)
+    ![](../media/image274.png)
 
 ## Iterative Steps to Fine-Tune XYZ Control Point
 
@@ -284,17 +284,17 @@ stereo model to the MOLA tracks at a level that meets your needs.
     `D:\\DATA\\<ProjectName>\\<ProjectName_Original`, select all
     the files in the folder, and Copy them.
 
-    ![](media/image157.png)
+    ![](../media/image275.png)
 
 2.  Move up one folder so you are now in `D:\\DATA\\<ProjectName>`,
     and paste the files.
 
-    ![](media/image158.png)
+    ![](../media/image276.png)
 
 3.  In the pop-up window, check the box in the lower left corner to “do
     this for the next 3 conflicts”, then select `Copy and Replace`.
 
-    ![](media/image159.png)
+    ![](../media/image277.png)
 
 4.  Close the Windows Explorer window.
 
@@ -303,20 +303,20 @@ stereo model to the MOLA tracks at a level that meets your needs.
 1.  From the SOCET SET menu bar, select `Preparation > Multi-Sensor
     Triangulation`
 
-    ![](media/image90.png)
+    ![](../media/image278.png)
 
 2.  In the Automated Triangulation window, press `Solve`. (Note that
     `<ProjectName>_Abs_XYZ_Ctrl` was automatically loaded.)
 
-    ![](media/image210.png)
+    ![](../media/image279.png)
 
 3.  Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image280.png)
 
 4.  Press `Start` in the `Simultaneous Solve` window.
 
-    ![](media/image123.png)
+    ![](../media/image281.png)
 
 5.  If the Image Pixels RMS has not `blown up` (e.g., it is under 1
     pixel), press `Save` on the simultaneous solve window.
@@ -332,15 +332,15 @@ stereo model to the MOLA tracks at a level that meets your needs.
     Solve” window; select “No” for saving files, then go back into IPM
     to check the XYZ point.
 
-    ![](media/image146.png)
+    ![](../media/image282.png)
 
 6.  Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image283.png)
 
 7.  Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image284.png)
 
 ### \*\*Re-Load Images
 
@@ -349,26 +349,26 @@ with the results of the horizontal adjustment.
 
 1.  From the SOCET SET menu bar, select `File > Load Images`.
 
-	![](media/image46.png)
+	![](../media/image285.png)
 
 2.  In the Image Loader window, select the Left and Right Image to
     display by clicking on the image id in the Left and Right panels.
     (Selected images will be highlighted.)
 
-	![](media/image47.png)
+	![](../media/image286.png)
 
 3. Under `View Control Panel` settings: Ensure that `View = 1` and that
     `Load Point` is selected.
 
-	![](media/image48.png)
+	![](../media/image287.png)
 
 4.  Press `Load`.
 
-	![](media/image49.png)
+	![](../media/image288.png)
 
 5.   Press `Close`.
 
-	![](media/image50.png)
+	![](../media/image289.png)
 
 ### \*\*Evaluate Horizontal Shift of Stereo Model
 
@@ -389,15 +389,15 @@ with the results of the horizontal adjustment.
     
       1.  Press `Close` on the `Move to Point` window.
 
-          ![](media/image211.png)
+          ![](../media/image290.png)
 
       2. Select `File > Exit` on the Coordinate Measurement window.
 
-        ![](media/image212.png)
+        ![](../media/image291.png)
 
       3. Select `File > Exit` on the Feature Extraction window.
 
-        ![](media/image213.png)
+        ![](../media/image292.png)
 
       4. **GO TO 19.7 Update Vertical (Z) Control.**
 
@@ -406,20 +406,20 @@ with the results of the horizontal adjustment.
 1.  Press `Interactive Point Measurement` on the Automated
     Triangulation window.
 
-    ![](media/image214.png)
+    ![](../media/image293.png)
 
 2.  Use the Scroll Bar to the right of the point list, and scroll to the
     bottom of the list. Click on the Point ID of the XYZ Control point
     to select it. (IPM will move the stereo display to the
     measured point.)
 
-    ![](media/image215.png)
+    ![](../media/image294.png)
 
 3.  Un-check the boxes in the `Measured` field for both images. (This
     will also unlock both images so that point can be measure at
     another location.)
 
-    ![](media/image216.png)
+    ![](../media/image295.png)
 
 4.  Place the extraction cursor on the new location/feature in the
     stereo model you want to correlate with the selected track point.
@@ -427,23 +427,23 @@ with the results of the horizontal adjustment.
 
 5.  In the IPM window, lock the Left image by checking its Lock box.
 
-    ![](media/image112.png)
+    ![](../media/image296.png)
 
 6.  Refine the parallax removal (at ground level) by moving Right
     image only. In other words, put the dot on the ground.
 
 7.  Press `Sample` on the IPM window to collect the point measurement.
 
-    ![](media/image117.png)
+    ![](../media/image297.png)
 
 8.  Press `Save` on the IPM window to write the measurement to disk.
     Then press `Close`.
 
-    ![](media/image208.png)
+    ![](../media/image298.png)
 
 9.  Select `File > Exit` on the Automated Triangulation window.
 
-    ![](media/image209.png)
+    ![](../media/image299.png)
 
 10. **GO TO 19.6.1 \*\*Restore Original (A-Priori) Support Files,
     and reiterate.**
@@ -453,7 +453,7 @@ with the results of the horizontal adjustment.
 1.  Close the Move To Point window (but keep the Coordinate Measurement
     tool running.)
 
-    ![](media/image217.png)
+    ![](../media/image300.png)
 
 2.  Roam the stereo model and visually correlate a distinguishable trend
     in one of the MOLA tracks (e.g., the tracks going over mound), with
@@ -467,7 +467,7 @@ with the results of the horizontal adjustment.
     give control of the extraction cursor back to the Feature
     Extraction Tool.
 
-    ![](media/image218.png)
+    ![](../media/image301.png)
 
     Note: Interactive Point Measurement (IPM) takes automatic control of
     the extraction cursor and IPM cannot be running when we use the
@@ -480,17 +480,17 @@ with the results of the horizontal adjustment.
     Zoom to 1:1 and refine the placement of the extraction cursor
     if needed.
 
-    ![](media/image189.png)
+    ![](../media/image302.png)
 
 6.  Press the Left Mouse button on the TopoMouse to select the
     track point.
 
-    ![](media/image190.png)
+    ![](../media/image303.png)
 
     The extraction cursor will jump to the MOLA Track point, and the
     selected track point will be displayed as white.
 
-    ![](media/image191.png)
+    ![](../media/image304.png)
 
 7.  **DO NOT MOVE THE TOPOMOUSE**. (If you think you moved it, re-select
     the track point before proceeding.) On the Coordinate Measurement
@@ -498,29 +498,29 @@ with the results of the horizontal adjustment.
     latitude and elevation of the selected MOLA track point in the
     report section of the Coordinate Measurement window.
 
-    ![](media/image192.png)
+    ![](../media/image305.png)
 
 8.  On the Coordinate Measurement Tool window, select `Options >
     Move To Point`.
 
-    ![](media/image193.png)
+    ![](../media/image306.png)
 
     The Move To Point window will appear, populated with the coordinates
     of the MOLA Track point.
 
-    ![](media/image194.png)
+    ![](../media/image307.png)
 
 9.  Press `Interactive Point Measurement` on the Automated
     Triangulation window.
 
-    ![](media/image214.png)
+    ![](../media/image308.png)
 
 10. Use the Scroll Bar to the right of the point list, and scroll to the
     bottom of the list. Click on the Point ID of the XYZ Control point
     to select it. (IPM will move the stereo display to the
     measured point.)
 
-    ![](media/image215.png)
+    ![](../media/image309.png)
 
 11. From the Move To Point window, copy the Longitude, Latitude and
     Elevation coordinates, and Paste them into the Coordinates fields
@@ -528,19 +528,19 @@ with the results of the horizontal adjustment.
     (Alternatively, you can copy the captured coordinates listed in the
     Coordinate Measurement window.)
 
-    ![](media/image219.png)
+    ![](../media/image310.png)
 
 12. Un-check the boxes in the `Measured` field for both images. (This
     will also unlock both images so that point can be measure at
     another location.)
 
-    ![](media/image216.png)
+    ![](../media/image311.png)
 
 13. On the Move To Point window, press `Move To Point`. This will move
     the extraction cursor to the location of the selected MOLA
     Track point. (The selected track point will still be colored white.)
 
-    ![](media/image206.png)
+    ![](../media/image312.png)
 
 14. Place the extraction cursor on the feature in the stereo model you
     want to correlate with the selected track point. (Make sure the
@@ -548,23 +548,23 @@ with the results of the horizontal adjustment.
 
 15. In the IPM window, lock the Left image by checking its Lock box.
 
-    ![](media/image112.png)
+    ![](../media/image313.png)
 
 16. Refine the parallax removal (at ground level) by moving Right
     image only. In other words, put the dot on the ground.
 
 17. Press `Sample` on the IPM window to collect the point measurement.
 
-    ![](media/image117.png)
+    ![](../media/image314.png)
 
 18. Press `Save` on the IPM window to write the measurement to disk.
     Then press “Close”.
 
-    ![](media/image208.png)
+    ![](../media/image315.png)
 
 19. Select `File > Exit` on the Automated Triangulation window.
 
-    ![](media/image209.png)
+    ![](../media/image316.png)
 
 
 20. **GO TO 19.6.1 \*\*Restore Original (A-Priori) Support Files,
@@ -578,22 +578,22 @@ the elevation estimates of the Z Control points.
 1.  From the SOCET SET menu bar, select `USGS Tools > Add
     Vertical Control`.
 
-    ![](media/image150.png)
+    ![](../media/image317.png)
 
 2.  If the project file listed in the Project File field is correct,
     check the box next to the Project File field to confirm it.
     Otherwise, press the `Project File…` button to bring up the list of
     project files, and select `<ProjectName>.prj` from the list.
 
-    ![](media/image151.png)
+    ![](../media/image318.png)
 
 3.  Press `ATF File…`. (We must select the current ATF file.)
 
-	![](media/image220.png)
+	![](../media/image319.png)
 
 4.  In the Open window, select `<ProjectName>_Abs_XYZ_Ctrl`, and then press `Open`.
 
-	![](media/image221.png)
+	![](../media/image320.png)
 
 5.  The input Grid File should be `<ProjectName>_mola.asc` located
     in the `MOLA_DEM` folder. Either confirm the “Grid File” listed is
@@ -601,7 +601,7 @@ the elevation estimates of the Z Control points.
     button to
     select `D:\\DATA\\<ProjectName>\\MOLA_DEM\\<ProjectName>_mola.asc`.
 
-	![](media/image222.png)
+	![](../media/image321.png)
 
 6.  The input Track File should be `<ProjectName>.tab` located in
     the `MOLA_TRACKS` folder. Either confirm the `Track File` listed is
@@ -609,16 +609,16 @@ the elevation estimates of the Z Control points.
     to
     select `D:\\DATA\\<ProjectName>\\MOLA_TRACKS\\<ProjectName>.tab`.
 
-    ![](media/image223.png)
+    ![](../media/image322.png)
 
 7.  Press `Execute`. (If the Execute button is not activated please
     check the confirmation checkboxes.)
 
-    ![](media/image224.png)
+    ![](../media/image323.png)
 
 8.  Close the GUI via the close icon.
 
-    ![](media/image225.png)
+    ![](../media/image324.png)
 
 ## Restore Original (A-priori) Support Files
 
@@ -627,17 +627,17 @@ the elevation estimates of the Z Control points.
     `D:\\DATA\\<ProjectName>\\<ProjectName_Original`, select all
     the files in the folder, and Copy them.
 
-    ![](media/image157.png)
+    ![](../media/image325.png)
 
 2.  Move up one folder so you are now in `D:\\DATA\\<ProjectName>`,
     and paste the files.
 
-    ![](media/image158.png)
+    ![](../media/image326.png)
 
 3.  In the pop-up window, check the box in the lower left corner to “do
     this for the next 3 conflicts”, then select `Copy and Replace`.
 
-    ![](media/image159.png)
+    ![](../media/image327.png)
 
 4.  Close the Windows Explorer window.
 
@@ -647,19 +647,19 @@ the elevation estimates of the Z Control points.
 1.  From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/image328.png)
 
 2.  In the Automated Triangulation window, press `Solve`.
 
-    ![](media/image210.png)
+    ![](../media/image329.png)
 
 3.  Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image330.png)
 
 4.  Press `Start` in the `Simultaneous Solve` window.
 
-    ![](media/image123.png)
+    ![](../media/image331.png)
 
 5.  Once the adjustment is completed, evaluate the errors in
     the adjustment.
@@ -671,7 +671,7 @@ the elevation estimates of the Z Control points.
     Press `Results` button in the Simultaneous Solve window to review
     error of individual point measurements
 
-    ![](media/image226.png)
+    ![](../media/image332.png)
 
 6.  Points in the Residuals window are grouped by Type, and
     automatically sorted from highest to lowest residual within each
@@ -680,9 +680,9 @@ the elevation estimates of the Z Control points.
     mix of Z-Control and XYZ-Control points, so scroll through the list
     to each section looking for unacceptable point measurement errors.
 
-    ![](media/image164.png)
+    ![](../media/image333.png)
 
-    ![](media/image227.png)
+    ![](../media/image334.png)
 
 7.  **If points have pixel errors greater than 2.0 pixels, GO TO: 19.10
     Point Weights Refinement. Otherwise, continue to next step.**
@@ -691,23 +691,23 @@ the elevation estimates of the Z Control points.
     measurement error is < 2.0 pixels, then Press `Close` on the
     Multi-Sensor Triangulation Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image335.png)
 
 9.  Press `Save` on the Simultaneous Solve window.
 
-    ![](media/image146.png)
+    ![](../media/image336.png)
 
 10. Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image337.png)
 
 11. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image338.png)
 
 12. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image130.png)
+    ![](../media/image339.png)
 
     Absolute Orientation is now complete!
 
@@ -730,28 +730,28 @@ another bundle adjustment (Solve), then we will re-measure points.
     piece of paper) the Point ID’s of the points with > 2.0
     line/sample errors. Then close the Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image340.png)
 
 2.  Press `Close` on the Simultaneous Solve window. (Do not
     press `Save`.)
 
-    ![](media/image147.png)
+    ![](../media/image341.png)
 
 3.  Press `No` to Saving Files in the Done pop-up window.
 
-    ![](media/image142.png)
+    ![](../media/image342.png)
 
 4.  Press `Interactive Point Measurement` on the Automated
     Triangulation window.
 
-    ![](media/image214.png)
+    ![](../media/image343.png)
 
 5.  For each point recorded on your list:
 
     a.  Use the Scroll Bar to the right of the point list, and scroll to
         the point. Click on the point’s Point ID to select it.
 
-       ![](media/image167.png)
+       ![](../media/image344.png)
 
     b.  IPM will move the stereo display to the point. Look at the
         measurement in stereo. If the point is on a slope, the
@@ -760,25 +760,25 @@ another bundle adjustment (Solve), then we will re-measure points.
         of 2: double click in the Accuracy field for Z, delete the old
         value and type in the new value, then press the enter key.**
 
-       ![](media/image168.png)
+       ![](../media/image345.png)
 
 6.  When you are done updating Accuracy values, press `Save` then
     `Close` on the IPM window.
 
-    ![](media/image169.png)
+    ![](../media/image346.png)
 
 7.  Press `Solve` on the Automated Triangulation window.
 
-    ![](media/image228.png)
+    ![](../media/image347.png)
 
 8.  Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image123.png)
+    ![](../media/image348.png)
 
 9.  Press `Residuals` on the Simultaneous Solve window and make sure no
     individual point has an error greater than 2 pixels.
 
-    ![](media/image140.png)
+    ![](../media/image349.png)
 
 10. **If the solution continues to have points with larger than 2 pixel
     errors, the problem may be a bad measurement(s), so GO TO 19.11
@@ -790,54 +790,54 @@ another bundle adjustment (Solve), then we will re-measure points.
     in computer memory. First press `Close` on the Multi-Sensor
     Triangulation Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image350.png)
 
 12. Press `Close` on the Simultaneous Solve window. (Do Not
     Press `Save`.)
 
-    ![](media/image141.png)
+    ![](../media/image351.png)
 
 13. Press `No` to Saving Files in the Done pop-up window.
 
-    ![](media/image142.png)
+    ![](../media/image352.png)
 
 14. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image353.png)
 
 15. Re-enter MST: From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/imag354.png)
 
 16. Press `Solve` on the Automatic Triangulation window.
 
-    ![](media/image229.png)
+    ![](../media/image355.png)
 
 17. Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image356.png)
 
 18. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image145.png)
+    ![](../media/image357.png)
 
 19. If the Image (pixels) RMS is < \~0.6 pixels, Press `Save` on the
     Simultaneous Solve window.
 
-    ![](media/image146.png)
+    ![](../media/image358.png)
 
 20. Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image359.png)
 
 21. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image360.png)
 
 22. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image361.png)
 
     Absolute Orientation is now complete!
 
@@ -853,50 +853,50 @@ another bundle adjustment (Solve), then we will re-measure points.
     down to select multiple points.) Then press `Re-measure Point(s)…`.
     The re-measure point window will now open with the points selected.
 
-    ![](media/image171.png)
+    ![](../media/image362.png)
 
 2.  Left-Click on the point to re-measure. The View 1 (stereo display)
     window will display the current point measurement.
 
-    ![](media/image172.png)
+    ![](../media/image363.png)
 
 3.  Un-check the Measured box for the Right image only, to
     remove parallax.
 
 	> NOTE: Relocating the point is not advised because an elevation estimate is associated with the point.
 
-	![](media/image173.png)
+	![](../media/image364.png)
 
 4.  Clear the parallax by moving the Right image only (i.e., put the dot
     on the ground).
 
 5.  Press `Sample` to collect the point measurement.
 
-    ![](media/image174.png)
+    ![](../media/image365.png)
 
 6.  Press `Save` to write the measurement to disk.
 
-    ![](media/image175.png)
+    ![](../media/image366.png)
 
 7.  Repeat re-measurement process for remaining points in the list. (Go
     back to step 2.)
 
 8.  Press `Close` after all points in the list are re-measured.
 
-    ![](media/image176.png)
+    ![](../media/image367.png)
 
 9.  Press `Close` on the Multi-Sensor Triangulation Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image368.png)
 
 10. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image177.png)
+    ![](../media/image369.png)
 
 11. Press `Residuals` on the Simultaneous Solve window and make sure no
     individual point has an error greater than 2 pixels.
 
-    ![](media/image140.png)
+    ![](../media/image370.png)
 
 12. If there are points with larger than 2 pixel errors, repeat the
     19.11 Point Re-Measurement Process from step 1.
@@ -907,54 +907,54 @@ another bundle adjustment (Solve), then we will re-measure points.
     in computer memory. First press `Close` on the Multi-Sensor
     Triangulation Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image371.png)
 
 14. Press `Close` on the Simultaneous Solve window. (Do not
     press `Save`.)
 
-    ![](media/image141.png)
+    ![](../media/image372.png)
 
 15. Press `No` to Saving Files in the Done pop-up window.
 
-    ![](media/image142.png)
+    ![](../media/image373.png)
 
 16. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image374.png)
 
 17. Re-enter MST: From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/image375.png)
 
 18. Press `Solve` on the Automatic Triangulation window.
 
-    ![](media/image162.png)
+    ![](../media/image376.png)
 
 19. Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image377.png)
 
 20. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image145.png)
+    ![](../media/image378.png)
 
 21. If the Image (pixels) RMS is < \~0.6 pixels, Press `Save` on the
     Simultaneous Solve window.
 
-    ![](media/image146.png)
+    ![](../media/image379.png)
 
 22. Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image380.png)
 
 23. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image381.png)
 
 24. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image382.png)
 
     Absolute Orientation is now complete!
 
@@ -964,47 +964,47 @@ After the Absolute Orientation is complete, it is necessary to re-Load the image
 
 1.  From the SOCET SET menu bar, select `File > Load Images`.
 
-	![](media/image46.png)
+	![](../media/image383.png)
 
 2.  In the Image Loader window, select the Left and Right Image to
     display by clicking on the image id in the Left and Right panels.
     (Selected images will be highlighted.)
 
-	![](media/image47.png)
+	![](../media/image384.png)
 
 3.  Under `View Control Panel` settings: Ensure that `View = 1` and that
     `Load Point` is selected.
 
-	![](media/image48.png)
+	![](../media/image385.png)
 
 4.  Press `Load`.
 
-	![](media/image49.png)
+	![](../media/image386.png)
 
 5.  Press `Close`.
 
-	![](media/image50.png)
+	![](../media/image387.png)
 
 ## Backup Absolute Orientation Results
 
 1.  From the SOCET SET menu bar, select `USGS Tools >
     Backup Orientation`.
 
-    ![](media/image81.png)
+    ![](../media/image388.png)
 
 2.  **Make sure the current project name is listed in the Project field.
     If not, press “Project” to select the current project, then
     press “OK”.** (Otherwise the backup will be made in, and for, the
     wrong project!)
 
-    ![](media/image82.png)
+    ![](../media/image389.png)
 
 3.  Replace `Backup_0` with `Absolute_XYZ_Control` in the Local
     folder name field. The backup folder will be
     named `<ProjectName>_Absolute_XYZ_Control`.
 
-    ![](media/image230.png)
+    ![](../media/image390.png)
 
 4.  Press `Backup`.
 
-    ![](media/image231.png)
+    ![](../media/image391.png)

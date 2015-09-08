@@ -21,33 +21,33 @@ controlled solution of the images.
 
 1.  From the SOCET SET menu bar, select `File > Load Images`
 
-	![](media/image46.png)
+	![](media/image392.png)
 
 1.  In the Image Loader window, select the Left and Right Image to
     display by clicking on the image id in the Left and Right panels.
     (Selected images will be highlighted.)
 
-	 ![](media/image47.png)
+	 ![](media/image393.png)
 
 3.  Under `View Control Panel` settings: Ensure that `View = 1` and that
     `Load Point` is selected.
 
-	![](media/image48.png)
+	![](media/image394.png)
 
 4.  Press `Load`.
 
-	![](media/image49.png)
+	![](media/image395.png)
 
 5.  Press `Close`.
 
-	![](media/image50.png)
+	![](media/image396.png)
 
 ## Generate Epipolar Rectified Images
 
 1.   From the SOCET SET menu bar, select `Preparation >
     Resample > Rectification > Pair-Wise`.
 
-    ![](media/image232.png)
+    ![](media/image397.png)
 
 2.  In the Pairwise Rectification window, verify the Output Image
     section is correct. Then press `Start`.
@@ -57,9 +57,9 @@ controlled solution of the images.
     The output image names are based are the left and Right images
     loaded, and will have `_l` and `_r` appended.
 
-    ![](media/image233.png)
+    ![](media/image398.png)
 
 3.  Upon completion, Select `File > Exit` in the Pairwise
     Rectification window
 
-    ![](media/image234.png)
+    ![](media/image399.png)

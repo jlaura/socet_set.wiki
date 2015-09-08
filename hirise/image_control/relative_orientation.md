@@ -5,24 +5,26 @@ In the Relative Orientation stage we will remove the Y-parallax between the ster
 
 ##Multi-Sensor Triangulation Setup
 1. From the SOCET SET menu bar, select `Preparation > Multi-Sensor Triangulation`.
-    ![](media/image90.png)
+
+    ![](../media/image88.png)
+    
 2. Press the box next to the `Triangulation file` field to bring up a file selection window.
-    ![](media/image91.png)
+    ![](../media/image89.png)
 3. Enter `<ProjectName>_Relative` as the name of triangulation file and press `Save`.
-    ![](media/image92.png)
+    ![](../media/image90.png)
 4. Press `Setup`.
-    ![](media/image93.png)
+    ![](../media/image91.png)
 5. In the Setup window, press `Add`.
-    ![](media/image94.png)
+    ![](../media/image92.png)
     
     > Note that in the Setup Window, the Ground Point File: (to be created) will automatically be named after the project name.
 6. In the Strip ID Sequence box, use the default value of 1, and press `OK`.
-    ![](media/image95.png)
+    ![](../media/image93.png)
 7. You will be prompted to Select Support Files. Do this by highlighting each image in the `Available` list and moving them to
     `Selected` list via the arrow buttons. Press `OK` when done.
-    ![](media/image96.png)
+    ![](../media/image94.png)
 8. The selected images are now listed in the Setup window. Select the nadir-most image, and press `Image Data…`.
-    ![](media/image97.png)
+    ![](../media/image95.png)
 9. In the Image Data window:
 
     a.  make sure no check boxes are checked in the Adjust field.
@@ -36,9 +38,9 @@ In the Relative Orientation stage we will remove the Y-parallax between the ster
 	> 1) Not allowing any parameters to adjust holds this image to it’s a-priori position and pointing.
 
 	> 2) Please ignore the values listed in the Accuracy field, as they may not be applicable to the setup in certain cases
-![](media/image98.png)
+![](../media/image96.png)
 10. Go back to the Setup window. Select the Support file of the other image, and press `Image Data…`.
-![](media/image99.png)
+![](../media/image97.png)
 11. In the Image Data window:
  
     a.  Turn on the check boxes for the parameters listed below, and enter the corresponding accuracy values. (All other parameters are off. If a parameter is checked, it will be allowed to adjust. If it is not checked, it will remain unchanged when the triangulation is run.)
@@ -46,7 +48,7 @@ In the Relative Orientation stage we will remove the Y-parallax between the ster
     b.  Turn on radio button `Selected Image(s) Only` in the `Apply To` section.
 
     c.  Press `OK`.
- ![](media/image100.png)
+ ![](../media/image98.png)
 	
 	| Parameter         | Accuracy   |
 	|-------------------|------------|
@@ -60,28 +62,28 @@ In the Relative Orientation stage we will remove the Y-parallax between the ster
 
 12. Press `OK` in the Setup window.
 
-    ![](media/image101.png)
+    ![](../media/image99.png)
 
 13. Select `File > Save Triangulation File` in the Automated Triangulation window.
-    ![](media/image102.png)
+    ![](../media/image100.png)
 
 ## Tie Point Distribution
 
 Using Interactive Point Measurement (details below), we will measure ***two*** “tie points” per region, as distributed in 8 regions shown here, for a minimum of 16 points. This point distribution is called “Buddy Points”, and aids in highlighting poor image measurements when solving a bundle adjustment.
 
 > NOTE: We want to convert as many of these tie-points to z-only control in the Vertical Adjustment to MOLA stage, ***so when possible avoid steep slopes areas.***
-![](media/image103.png)
+![](../media/image101.png)
 
 ## Interactive Point Measurement Setup
 
 1. Ensure that the `View 1` window in the stereo display is set for stereo mode.
 2. Be seated squarely in front of the stereo display (with stereo viewing glasses).
 3. Press `Interactive Point Measurement` from the Automated Triangulation window.
-    ![](media/image104.png)
+    ![](../media/image102.png)
 4. Press `Settings` in the Interactive Point Measurement (IPM) window.
-    ![](media/image105.png)
+    ![](../media/image103.png)
 5. In the Settings for IPM window, check the `Auto Img List` box, then press “Close”.
-    ![](media/image106.png)
+    ![](../media/image104.png)
     
 ## Manual Tie Point Measurement
 
@@ -91,31 +93,31 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
     b.  Select “Add” in the pop-up window.
 
-    ![](media/image107.png)
+    ![](../media/image105.png)
 
 2.  On the TopoMouse, use the zoom out button (repeatedly), to view full extents of the stereo model.
 
-    ![](media/image108.png)
+    ![](../media/image106.png)
 
 3. Move cursor to first (or next) region for tie point measurement.
 
-    ![](media/image109.png)
+    ![](../media/image107.png)
 
 4.  Use TopoMouse “Zoom in” button (repeatedly) to set view to approximately 8:1 ratio.
 
-    ![](media/image110.png)
+    ![](../media/image108.png)
 
 5.  Locate an area where terrain is relatively continuous with minimal slope, and move extraction cursor to that location.
 
-    ![](media/image111.jpeg)
+    ![](../media/image109.jpeg)
 
 6.  In the IPM window, lock the Left image by checking its Lock box.
 
-    ![](media/image112.png)
+    ![](../media/image110.png)
 
 7. Clear parallax by moving the Right image only and place the extraction cursor on the ground. You may use the Z wheel to fine-tune the height adjustment of the extraction cursor after Y-parallax is removed.
 
-    ![](media/image113.png)
+    ![](../media/image111.png)
 
     >Note: You need to practice the placement of the cursor on the
     ground several times, until you have clear sense of when it is above
@@ -123,19 +125,19 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
 8. Use the TopoMouse “Zoom In” button (repeatedly) to set view to 1:1 ratio.
 
-    ![](media/image114.png)
+    ![](../media/image112.png)
 
 9.  In the IPM window, Unlock the Left image by unchecking its Lock box.
 
-    ![](media/image115.png)
+    ![](../media/image113.png)
 
 10. Refine the extraction cursor position to a highly discernible location that is representative of surrounding terrain and free of high relief or slope. **Do not measure edges of shadows**, because shadows “move” between image scenes, and the extraction cursor will not be truly on the ground.
 
-    ![](media/image116.jpeg)
+    ![](../media/image114.jpeg)
 
 11. In the IPM window, lock the Left image by checking its Lock box.
 
-    ![](media/image112.png)
+    ![](../media/image115.png)
 
 12. Refine the parallax removal (at ground level) by moving the Right image only. In other words, put the dot on the ground.
 
@@ -149,11 +151,11 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
     >Note: Sample stores the measurement in computer memory only.
     *After Sample is pressed, both images will be locked and measured.*
 
-    ![](media/image117.png)
+    ![](../media/image116.png)
 
 14. Press `Save` on the IPM window to write the measurement to disk.
 
-    ![](media/image118.png)
+    ![](../media/image117.png)
 
 15. Start measurement of second (buddy) point in the same region:
 
@@ -161,13 +163,13 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
     b.  Select `Add` in the pop-up window.
 
-    ![](media/image119.png)
+    ![](../media/image118.png)
 
 16. Move the extraction cursor to a new location in the current field of view.
 
 17. In the IPM window, lock the Left image by checking its Lock box.
 
-    ![](media/image112.png)
+    ![](../media/image119.png)
 
 18. Refine the parallax removal (at ground level) by moving the Right
     image only. In other words, put the dot on the ground.
@@ -179,11 +181,11 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
 19. Press `Sample` on the IPM window to measure the (buddy) point.
 
-    ![](media/image117.png)
+    ![](../media/image120.png)
 
 20. Press `Save` on the IPM window to write the measurement to disk.
 
-    ![](media/image118.png)
+    ![](../media/image121.png)
 
 21. **Go To: Step 1 of this section (17.4 Manual Tie Point Measurement),
     and repeat this procedure for each of the regions defined in 17.2
@@ -191,22 +193,22 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
 22. After completing the measurement process for all 8 regions (16 points), press `Close` on the IPM window.
 
-    ![](media/image120.png)
+    ![](../media/image122.png)
 
 ## Bundle Adjustment
 
 1.  Return to the Automated Triangulation / Full Block menu in the MST,
     and activate the adjustment procedure by pressing `Solve`.
 
-    ![](media/image121.png)
+    ![](../media/image123.png)
 
 2.  The `Simultaneous Solve` window will open, along with a `Backup` pop-up window. Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image124.png)
 
 3.  In the `Simultaneous Solve` window, press `Start` to perform the bundle adjustment.
 
-    ![](media/image123.png)
+    ![](../media/image125.png)
 
 4.  Once the adjustment is completed, the `Simultaneous Solve` window will be updated with a report of: Number of ground points generated, solution redundancy, and most importantly the RMS residual error (in Image pixels).
 
@@ -217,33 +219,33 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
     Press “Results” in the “Simultaneous Solve” window to review the
     error of individual point measurements.
 
-    ![](media/image124.png)
+    ![](../media/image126.png)
 
 5.  Points in the Residuals window are grouped by Type, and automatically sorted from highest to lowest residual. The Line and Sample fields list the point measurement errors in pixels. In a Relative Orientation, all points are Tie, so inspecting the top of the list will suffice.
 
-    ![](media/image125.png)
+    ![](../media/image127.png)
 
 6. **If points have pixel errors greater than 2.0 pixels, SKIP TO: 17.6 Point Re-Measurement Process. Otherwise, continue to the next step.**
 
 7.  If the image RMS is < \~0.6 pixels, and the maximum point measurement error is < 2.0 pixels, then press “Close” on the Multi-Sensor Triangulation Residuals window.
  
-    ![](media/image126.png)
+    ![](../media/image128.png)
 
 8. Press `Save` on the simultaneous solve window.
 
-    ![](media/image127.png)
+    ![](../media/image129.png)
 
 9.  Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image130.png)
 
 10. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image129.png)
+    ![](../media/image131.png)
 
 11. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image130.png)
+    ![](../media/image132.png)
 
     Relative Orientation is now complete!
 
@@ -259,12 +261,12 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
     down to select multiple points.) Then press `Re-measure Point(s)…`.
     The re-measure point window will now open with the points selected.
 
-    ![](media/image131.png)
+    ![](../media/image133.png)
 
 2.  Left-Click on the point to re-measure. The View 1 (stereo display)
     will display the current point measurement.
 
-    ![](media/image132.png)
+    ![](../media/image134.png)
 
 3.  You have an option of relocating the point or clearing parallax:
 
@@ -276,14 +278,14 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
 	> NOTE: Un-checking a Measured box will also un-Lock the image so it is free to move using the TopoMouse.
 
-	![](media/image133.png)
+	![](../media/image135.png)
 
 4.  If you are re-locating the point, place the extraction cursor on the
     feature in the Left image that you would like to measure. Then Lock
     the Left image by checking the box in the Lock field for the
     Left image.
 
-    ![](media/image134.png)
+    ![](../media/image136.png)
 
 5.  For either option (re-locating the point, or removing residual
     parallax), clear the parallax by moving the Right image only (i.e.,
@@ -291,31 +293,31 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
 6.  Press `Sample` to collect the point measurement.
 
-    ![](media/image135.png)
+    ![](../media/image137.png)
 
 7.  Press `Save` to write the measurement to disk.
 
-    ![](media/image136.png)
+    ![](../media/image138.png)
 
 8.  Repeat re-measurement process for remaining points in the list. (Go
     back to step 2.)
 
 9.  Press `Close` after all points in the list are re-measured.
 
-    ![](media/image137.png)
+    ![](../media/image139.png)
 
 10. Press `Close` on the Multi-Sensor Triangulation Residuals window.
 
-    ![](media/image138.png)
+    ![](../media/image140.png)
 
 11. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image139.png)
+    ![](../media/image141.png)
 
 12. Press `Residuals` on the Simultaneous Solve window and make sure no
     individual point has an error greater than 2 pixels.
 
-    ![](media/image140.png)
+    ![](../media/image142.png)
 
 13. **If there are points with larger than 2 pixel errors, Go To: Step 1
     of this section (17.6 Point Re-Measurement Process) and further
@@ -327,57 +329,57 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
     computer memory. First press `Close` on the Multi-Sensor
     Triangulation Residuals window.
 
-    ![](media/image138.png)
+    ![](../media/image143.png)
 
 15. Press `Close` on the Simultaneous Solve window. (Do Not
     Press `Save`.)
 
-    ![](media/image141.png)
+    ![](../media/image144.png)
 
 16. Press `No` to Saving Files in the Done pop-up window.
 
-    ![](media/image142.png)
+    ![](../media/image145.png)
 
 17. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image146.png)
 
 18. From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/image147.png)
 
 
 19. Press `Solve` on the Automatic Triangulation window. (The
     triangulation file, ProjectName\_Relative, should
     load automatically.)
 
-    ![](media/image144.png)
+    ![](../media/image148.png)
 
 20. Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image149.png)
 
 21. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image145.png)
+    ![](../media/image150.png)
 
 22. If the Image (pixels) RMS is < \~0.6 pixels, Press `Save` on the
     Simultaneous Solve window.
 
-    ![](media/image146.png)
+    ![](../media/image151.png)
 
 23. Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image152.png)
 
 24. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image153.png)
 
 25. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image154.png)
 
     Relative Orientation is now complete!
 
@@ -389,26 +391,26 @@ should now have a parallax-free stereo model.
 
 1.  From the SOCET SET menu bar, select `File > Load Images`.
 
-	![](media/image46.png)
+	![](../media/image155.png)
 
 2.  In the Image Loader window, select the Left and Right Image to
     display by clicking on the image id in the Left and Right panels.
     (Selected images will be highlighted.)
 
-	![](media/image47.png)
+	![](../media/image156.png)
 
 3.  Under `View Control Panel` settings: Ensure that `View = 1` and that
     `Load Point` is selected.
 
-	![](media/image48.png)
+	![](../media/image157.png)
 
 4. Press `Load`.
 
-	![](media/image49.png)
+	![](../media/image158.png)
 
 5. Press `Close”`
 
-	![](media/image50.png)
+	![](../media/image159.png)
 
 ##Backup Relative Orientation Results
 
@@ -418,23 +420,23 @@ of tie points.
 
 1. From the SOCET SET menu bar, select `USGS Tools > Backup Orientation`.
 
-    ![](media/image81.png)
+    ![](../media/image160.png)
 
 2.  **Make sure the current project name is listed in the Project field.
     If not, press “Project” to select the current project, then
     press “OK”.** (Otherwise the backup will be made in, and for, the
     wrong project!)
 
-    ![](media/image82.png)
+    ![](../media/image161.png)
 
-    ![](media/image83.png)
+    ![](../media/image162.png)
 
 3.  Replace `Backup_0` with `_Relative` in the Local folder
     name field. The backup folder will be
     named `<ProjectName>_Relative`.
 
-    ![](media/image148.png)
+    ![](../media/image163.png)
 
 4.  Press `Backup`.
 
-    ![](media/image149.png)
+    ![](../media/image164.png)

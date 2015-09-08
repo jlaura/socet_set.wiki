@@ -3,9 +3,9 @@
 ## SOCET SET (Windows) Workstation
 
 1.  Press and hold the keys Ctrl Alt Del. A login screen will appear.
-2.  *Enter your Username*: .\\dpw-user**\#**
+2.  *Enter your Username*: `.\\dpw-user#`
 
-	Where **\#** is the last two digits of the igswzawg… number on each machine. See the ID label on the top of the Planar monitor associated with your workstation.
+	Where `#` is the last two digits of the igswzawg… number on each machine. See the ID label on the top of the Planar monitor associated with your workstation.
 	
 3.   *Enter your Password*: We will provide you the password. You will
     use the same password for Windows and UNIX login.

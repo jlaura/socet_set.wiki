@@ -19,11 +19,11 @@ second to store images. The location of these folders is site dependent.
 At USGS Astrogeology, the project’s data folder is stored under D:/DATA
 and the project’s images folder is stored under E:/IMAGES. For any given
 project, SOCET SET will expect to find all data for the project in a
-folder path defined by D:\\DATA\\&lt;ProjectName&gt;, and all images in
-a folder path of E:\\IMAGES\\&lt;ProjectName&gt;.
+folder path defined `by D:\\DATA\\<ProjectName>`, and all images in
+a folder path of `E:\\IMAGES\\<ProjectName>`.
 
 Files will be transferred between the local
-D:\\DATA\\&lt;ProjectName&gt; and E:\\IMAGES\\&lt;ProjectName&gt;
+`D:\\DATA\\<ProjectName> and E:\\IMAGES\\<ProjectName>`
 folders on the SOCET SET workstations, and the folders on the shared
 network drive Z:.
 

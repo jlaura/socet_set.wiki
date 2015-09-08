@@ -20,7 +20,7 @@ It is strongly recommended that the `*.raw`, `*keywords.lis` and `campt*.prt` fi
 1. Bring up Windows Explorer and navigate to `E:\\IMAGES\\<ProjectName>`.
 2. Create a folder in `E:\\IMAGES\\<ProjectName>` and name it ISIS.
 
-![](media/image38.png)
+![](media/image36.png)
 
 ### Transfer Images and Keywords files into `E:\\IMAGES\\<ProjectName>\\ISIS`
 
@@ -30,7 +30,7 @@ It is strongly recommended that the `*.raw`, `*keywords.lis` and `campt*.prt` fi
     in `Z:\\<ProjectName>`.
 4. Note that there are no subfolders under `E:\\<ProjectName>\\ISIS`.
 
-![](media/image39.png)
+![](media/image37.png)
 
 ### Transfer MOLA Data
 
@@ -38,4 +38,4 @@ It is strongly recommended that the `*.raw`, `*keywords.lis` and `campt*.prt` fi
 2. Open a second Windows Explorer window, and navigate into `Z:\\<ProjectName>`.
 3. Copy the `MOLA_DEM` and `MOLA_TRACKS` folders from `Z:\\<ProjectName>` into `D:\\DATA\\<ProjectName>`.
 
-![](media/image40.png)
+![](media/image38.png)
