@@ -45,13 +45,13 @@ icon
 Open the Graphic Display Preference window for ITE: `Select ITE > Options > Preferences` (see Method 1). A faster, alternate method
 to open the Graphic Display Preference window is by clicking on the icon button toolbar along the top of the ITE Window.
 
-### Method 1:
+### Method 1
 
 ![](media/image454.png)
 
 Press the `Setup DTM Graphics` Icon button (see Method 2)
 
-### Method 2:
+### Method 2
 
 Shown below is the ITE Window toolbar.
 

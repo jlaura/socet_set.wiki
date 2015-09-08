@@ -105,8 +105,8 @@
 23.2\.  [Set the stereo display, planar monitor settings](#setthestereodisplayplanarmonitorsettings)  
 23.3\.  [Start Interactive Terrain Edit (ITE)](#startinteractiveterraineditite)  
 23.4\.  [Setting graphical display options](#settinggraphicaldisplayoptions)  
-23.4.1\.  [Method 1:](#method1:)  
-23.4.2\.  [Method 2:](#method2:)  
+23.4.1\.  [Method 1](#method1)  
+23.4.2\.  [Method 2](#method2)  
 23.5\.  [Setting cursor preferences](#settingcursorpreferences)  
 23.6\.  [SOCET SET Interactive Terrain Editing](#socetsetinteractiveterrainediting)  
 23.7\.  [FAQ](#faq)  
@@ -3422,17 +3422,17 @@ icon
 Open the Graphic Display Preference window for ITE: `Select ITE > Options > Preferences` (see Method 1). A faster, alternate method
 to open the Graphic Display Preference window is by clicking on the icon button toolbar along the top of the ITE Window.
 
-<a name="method1:"></a>
+<a name="method1"></a>
 
-### 23.4.1\. Method 1:
+### 23.4.1\. Method 1
 
 ![](media/image454.png)
 
 Press the `Setup DTM Graphics` Icon button (see Method 2)
 
-<a name="method2:"></a>
+<a name="method2"></a>
 
-### 23.4.2\. Method 2:
+### 23.4.2\. Method 2
 
 Shown below is the ITE Window toolbar.
 
