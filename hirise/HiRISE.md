@@ -89,7 +89,7 @@
 22.2\.  [Next Generation Automatic Extraction (NGATE)](#nextgenerationautomaticextractionngate)  
 22.2.1\.  [Create a New DTM](#createanewdtm)  
 22.2.2\.  [Images Tab](#imagestab)  
-22.2.3\.  [<span id="_Toc358820574" class="anchor"><span id="_Toc358820883" class="anchor"><span id="_Toc424724028" class="anchor"></span></span></span>DTM Properties Tab](#<spanid="_toc358820574"class="anchor"><spanid="_toc358820883"class="anchor"><spanid="_toc424724028"class="anchor"></span></span></span>dtmpropertiestab)  
+22.2.3\.  [DTM Properties Tab](#dtmpropertiestab)  
 22.2.4\.  [NGATE Properties Tab](#ngatepropertiestab)  
 22.2.5\.  [Seed DTM Tab](#seeddtmtab)  
 22.2.6\.  [Run NGATE](#runngate)  
@@ -101,9 +101,36 @@
 22.5.1\.  [Load NGATE DTM for AATE process](#loadngatedtmforaateprocess)  
 22.5.2\.  [Run AATE](#runaate)  
 23\.  [Edit DTM](#editdtm)  
+23.1\.  [Loading a Project](#loadingaproject)  
+23.2\.  [Set the stereo display, planar monitor settings](#setthestereodisplayplanarmonitorsettings)  
+23.3\.  [Start Interactive Terrain Edit (ITE)](#startinteractiveterraineditite)  
+23.4\.  [Setting graphical display options](#settinggraphicaldisplayoptions)  
+23.4.1\.  [Method 1:](#method1:)  
+23.4.2\.  [Method 2:](#method2:)  
+23.5\.  [Setting cursor preferences](#settingcursorpreferences)  
+23.6\.  [SOCET SET Interactive Terrain Editing](#socetsetinteractiveterrainediting)  
+23.7\.  [FAQ](#faq)  
 24\.  [Generate Orthorectified Images](#generateorthorectifiedimages)  
+24.1\.  [Move or Delete Enhancement Files](#moveordeleteenhancementfiles)  
+24.2\.  [Run Calc Ortho Boundary](#runcalcorthoboundary)  
+24.3\.  [Orthophoto Generation](#orthophotogeneration)  
+24.3.1\.  [Start Tab](#starttab)  
+24.3.2\.  [Input Tab](#inputtab)  
+24.3.3\.  [Output Tab](#outputtab)  
+24.3.4\.  [Options Tab](#optionstab)  
+24.3.5\.  [Run Orthophoto](#runorthophoto)  
 25\.  [Export DTMs and Orthoimages](#exportdtmsandorthoimages)  
+25.1\.  [Brief Overview](#briefoverview)  
+25.2\.  [Export DTMs](#exportdtms)  
+25.3\.  [Export Orthoimage(s)](#exportorthoimages)  
+25.4\.  [Transfer Files to ISIS Processing Machine](#transferfilestoisisprocessingmachine)  
+25.4.1\.  [File Transfer for USGS Astrogeology Guest Facility Users](#filetransferforusgsastrogeologyguestfacilityusers)  
+25.5\.  [Generate ISIS3 Cubes](#generateisis3cubes)  
 26\.  [Conversion of ISIS3 Cube to ARC Compatible Formats](#conversionofisis3cubetoarccompatibleformats)  
+26.1\.  [Coordinate System Compatibility Requirements for ArcMap](#coordinatesystemcompatibilityrequirementsforarcmap)  
+26.2\.  [ISIS3 Cubes Compatible with ArcMap 10+](#isis3cubescompatiblewitharcmap10+)  
+26.3\.  [Conversion to GeoTiff](#conversiontogeotiff)  
+26.4\.  [Conversion to JP2](#conversiontojp2)  
 <a name="disclaimers"></a>
 
 # 1\. Disclaimers
@@ -135,9 +162,9 @@ drawn from such information are the responsibility of the user.<a name="guestfac
 ## 2.1\. SOCET SET (Windows) Workstation
 
 1.  Press and hold the keys Ctrl Alt Del. A login screen will appear.
-2.  *Enter your Username*: .\\dpw-user**\#**
+2.  *Enter your Username*: `.\\dpw-user#`
 
-	Where **\#** is the last two digits of the igswzawg… number on each machine. See the ID label on the top of the Planar monitor associated with your workstation.
+	Where `#` is the last two digits of the igswzawg… number on each machine. See the ID label on the top of the Planar monitor associated with your workstation.
 	
 3.   *Enter your Password*: We will provide you the password. You will
     use the same password for Windows and UNIX login.
@@ -182,11 +209,11 @@ second to store images. The location of these folders is site dependent.
 At USGS Astrogeology, the project’s data folder is stored under D:/DATA
 and the project’s images folder is stored under E:/IMAGES. For any given
 project, SOCET SET will expect to find all data for the project in a
-folder path defined by D:\\DATA\\&lt;ProjectName&gt;, and all images in
-a folder path of E:\\IMAGES\\&lt;ProjectName&gt;.
+folder path defined `by D:\\DATA\\<ProjectName>`, and all images in
+a folder path of `E:\\IMAGES\\<ProjectName>`.
 
 Files will be transferred between the local
-D:\\DATA\\&lt;ProjectName&gt; and E:\\IMAGES\\&lt;ProjectName&gt;
+`D:\\DATA\\<ProjectName> and E:\\IMAGES\\<ProjectName>`
 folders on the SOCET SET workstations, and the folders on the shared
 network drive Z:.
 
@@ -206,25 +233,23 @@ In this section, we describe step-by-step procedures that are executed within IS
 Create a working directory on your ISIS machine for image processing.
 It is recommended that the working directory be named to represent the
 project/area you are working on. We will refer to the working
-directory as &lt;ProjectName&gt; from this point on in this tutorial.
+directory as `<ProjectName>` from this point on in this tutorial.
 The UNIX command to create the directory is:
 
 `mkdir <ProjectName>`
 
-*Note: The &lt; and &gt; characters surrounding ProjectName is syntax for a variable name and not part of the command.*
+*Note: The `<` and `>` characters surrounding ProjectName is syntax for a variable name and not part of the command.*
 
 <a name="createimagesubdirectories"></a>
 
 ## 4.2\. Create image subdirectories
 
-Under &lt;ProjectName&gt;, create separate directories for each imageto process (&lt;imgdir&gt;). We suggest that &lt;imgdir&gt; be the
+Under `<ProjectName>`, create separate directories for each imageto process (`<imgdir>`). We suggest that `<imgdir>` be the
 image name, e.g., PSP\_001714\_1415. UNIX commands are:
 
-```
-> cd <ProjectName>
-> mkdir <imgdir1>
-> mkdir <imgdir2>
-```
+	$ cd <ProjectName>
+	$ mkdir <imgdir1>
+	$ mkdir <imgdir2>
 
 <a name="downloadtheimages"></a>
 
@@ -232,14 +257,17 @@ image name, e.g., PSP\_001714\_1415. UNIX commands are:
 
 *NOTE: This requires special permission and an account on PIRL.*
 
-Download the RED balanced cubes (\*RED\*.balance.cub) into each &lt; ProjectName&gt;/&lt;imgdir&gt; directory, as in the following examples.
+Download the RED balanced cubes (\*RED\*.balance.cub) into each `< ProjectName/<imgdir>` directory, as in the following examples.
 
-`> cd <ProjectName><imgdir>`
+	$ cd <ProjectName><imgdir>`
 
 1.  rsync balanced cubes as follows:
-`> rsync -rltvz hisync.lpl.arizona.edu::hirise_data/HiStitch/ESP/<ORB_dir>/<ESP_dir>/\*RED*\.cub`
+		
+		$ rsync -rltvz hisync.lpl.arizona.edu::hirise_data/HiStitch/ESP/<ORB_dir>/<ESP_dir>/\*RED*\.cub
+		
 2.  rysnc color cubes as follows:
-`rsync -rltvz hisync.lpl.arizona.edu::hirise_data/HiColorNorm/ESP/<ORB_dir>/<ESP\_dir>/\*COLOR*\.cub`
+
+		$ rsync -rltvz hisync.lpl.arizona.edu::hirise_data/HiColorNorm/ESP/<ORB_dir>/<ESP_dir>/\*COLOR*\.cub
 
 <a name="imagequalityevaluation"></a>
 
@@ -253,13 +281,13 @@ Use the ISIS program *qview* to display the cubes before processing, and examine
 
 2.  Initiate the current ISIS release as follows:
 	
-	`> setisis isis3`
+		$ setisis isis3
 
 3.  Then enter the qview command as follows:
 
-	`> qview <image_id>.balance.cub`
+		$ qview <image_id>.balance.cub
 
-![](media/image8.png)
+![](media/image4.png)![](media/image5.png)
 *Figure 1. Examples of noise and haze that may cause matcher problems*	
 
 <a name="highfrequencyjitterevaluation"></a>
@@ -276,7 +304,7 @@ Use the ISIS program *qview* to display the cubes before processing, and examine
 Once we have the flatfile in place, the following steps can be executed
 to check for jitter:
 
--   *Bring &lt;output\_flat\_file&gt; into MS EXCEL*
+-   *Bring `<output\_flat\_file>` into MS EXCEL*
 
 -   *Calculate the difference of RegLine-FromLine*
 
@@ -284,18 +312,18 @@ to check for jitter:
 
 The relative oscillation of the RegLine-FromLine difference gives an indication of the jitter in pixels, as shown in Figure 2.
 
-![](media/image9.png)
+![](media/image6.png)
 *Figure 2. hijitreg flat file imported into excel, and Regline
 -Fromline calculated (see the red field)*
 
 Evaluate the relative magnitude of the plot– not the absolute value of RegLine-FromLine, to determine the amount of jitter. Jitter that is less than 2 pixels is very workable, as in the example shown in Figure 3.
 
-![](media/image10.png)
+![](media/image7.png)
 *Figure 3. Example plot of acceptable jitter.*
 
 If the overall jitter is between 2 - 3 pixels, you *may* have problems. At 4 pixels, you will *definitely* have problems.
 
-If the jitter and image quality are acceptable, create a listing of *RED*.balance.cub files in &lt;ProjectName&gt;/&lt;imgdir&gt; and then run hi4socet.pl (details below). hi4socet.pl performs ISIS3  processing on HiRISE RED CCDs to generate a \*.raw and a \*\_keywords.lis file for transfer to your SOCET SET workstation. Specifically, hi4socet.pl:
+If the jitter and image quality are acceptable, create a listing of *RED*.balance.cub files in `<ProjectName>`/`<imgdir>` and then run hi4socet.pl (details below). hi4socet.pl performs ISIS3  processing on HiRISE RED CCDs to generate a \*.raw and a \*\_keywords.lis file for transfer to your SOCET SET workstation. Specifically, hi4socet.pl:
 
 1. creates a 32-bit noproj'ed mosaic of the CCDs
 2. converts the 32-bit mosaic to 8-bit and reports the stretch pairs used for the conversion to \*\_STRETCH\_PAIRS.lis
@@ -342,8 +370,8 @@ latitude and positive East longitude system.
 Based on the stereo coverage on a HiRISE (or MRO CTX) stereo pair, PERL
 script *hidata4socet.pl* will run ISIS3 and PEDR programs to generate
 the needed MOLA DEM and MOLA track files, along with a statistics files
-needed for the creation of &lt;ProjectName&gt; in SOCET SET. Simply run
-*hidata4socet.pl* within working directory &lt;ProjectName&gt; as
+needed for the creation of `<ProjectName>` in SOCET SET. Simply run
+*hidata4socet.pl* within working directory `<ProjectName>` as
 follows:
 
 ```
@@ -354,26 +382,26 @@ follows:
 Where: 
 
 * ProjectName = Name of the SOCET SET project
-* &lt;imgdir1&gt;/&lt;noproj\_img1&gt; = First noproj'ed image of a stereo pair
-* &lt;imgdir2&gt;/&lt;noproj\_img2&gt; = Second noproj'ed image of a stereo pair
+* `<imgdir1>`/`<noproj\_img1>` = First noproj'ed image of a stereo pair
+* `<imgdir2>`/`<noproj\_img2>` = Second noproj'ed image of a stereo pair
 
 The output products of hidata4socetl.pl are as follows:
 
 1. A MOLA DEM as an ISIS3 cube and an ascii ARC Grid. The MOLA DEM will
-be stored in &lt;ProjectName&gt;/MOLA\_DEM and named
-&lt;ProjectName&gt;\_mola.cub and &lt;ProjectName&gt;\_mola.asc.
+be stored in `<ProjectName>`/MOLA\_DEM and named
+`<ProjectName>`\_mola.cub and `<ProjectName>`\_mola.asc.
 
 2. The MOLA track data as a Shapefile and a table file. The track data
-will be stored in &lt;ProjectName&gt;/MOLA\_TRACKS. Shapefile will be
-named &lt;ProjectName&gt;Z.shp. The table file will be named
-&lt;ProjectName&gt;.tab. (Other miscellaneous files will also be stored
-in &lt;ProjectName&gt;/MOLA\_TRACKS, but are not directly used in the
+will be stored in `<ProjectName>`/MOLA\_TRACKS. Shapefile will be
+named `<ProjectName>`Z.shp. The table file will be named
+`<ProjectName>`.tab. (Other miscellaneous files will also be stored
+in `<ProjectName>`/MOLA\_TRACKS, but are not directly used in the
 stereo processing.)
 
 3. A file listing the geographic reference point coordinate and
 elevation range of the stereo-overlap area. This file will be named
-&lt;ProjectName&gt;\_SS\_statistics.lis, and located in
-&lt;ProjectName&gt;.<a name="socetsetworkstationsetup"></a>
+`<ProjectName>`\_SS\_statistics.lis, and located in
+`<ProjectName>`.<a name="socetsetworkstationsetup"></a>
 
 #5\. SOCET SET Workstation Setup
 
@@ -383,13 +411,13 @@ elevation range of the stereo-overlap area. This file will be named
 
 There are three primary paths defined in the SOCET SET defaultconfiguration. These paths are site dependent, and are:
 
-* &lt;install\_path&gt; = The path for executables and system level support files in the SOCET SET application suite. At the Astrogeology Guest Facility, this path is C:\\SOCET\_SET\_5.6.0.
+*`<install\_path>` = The path for executables and system level support files in the SOCET SET application suite. At the Astrogeology Guest Facility, this path is C:\\SOCET\_SET\_5.6.0.
 
-* &lt;data\_path&gt; = The default root path to the various project folders and project files (\*.prj). At the Astrogeology Guest Facility, this path is D:\\DATA.
+*`<data\_path>` = The default root path to the various project folders and project files (\*.prj). At the Astrogeology Guest Facility, this path is D:\\DATA.
 
-* &lt;image\_path&gt; = The default root path to imagery for various project folders. At the Astrogeology Guest Facility, this path is E:\\IMAGE.
+*`<image\_path>` = The default root path to imagery for various project folders. At the Astrogeology Guest Facility, this path is E:\\IMAGE.
 
-In the case of a project named &lt;ProjectName&gt;, SOCET SET will expect to find all images in a folder path of &lt;image\_path&gt;\\&lt;ProjectName&gt; (e.g., E:\\IMAGES\\&lt;ProjectName&gt;), and all data for the project in a folder path defined by &lt;data\_path&gt;\\&lt;ProjectName&gt; (e.g., D:\\DATA\\&lt;ProjectName&gt;).
+In the case of a project named`<ProjectName>`, SOCET SET will expect to find all images in a folder path of`<image\_path>\<ProjectName>` (e.g., `E:\\IMAGES\\<ProjectName>`), and all data for the project in a folder path defined by`<data\path><ProjectName>` (e.g., `D:\\DATA\\ProjectName>`).
 
 <a name="planerstereodisplaycalibration"></a>
 
@@ -402,7 +430,9 @@ the orientation of the beam splitter relative to the two display
 monitors. If the display appears “de-focused” it is necessary to make
 these adjustments before the measurement process is begun, in order to
 reduce the eye strain associated with the stereo viewing process.
-![](media/image11.png)
+
+![](media/image8.png)
+
 <a name="startingsocetset"></a>
 
 ## 5.3\. Starting SOCET SET
@@ -411,7 +441,7 @@ The very first step is to locate the following icon on the Windows
 Desktop. Double click on this icon to start SOCET SET, and wait until
 all components are activated.
 
-![](media/image12.png)
+![](media/image9.png)
 
 <a name="statusmessagewindow"></a>
 
@@ -422,14 +452,14 @@ lower left corner of the console monitor.) This window captures status
 messages and error messages issued by SOCET SET, and is helpful to have
 open at all times.
 
-![](media/image13.png)
+![](media/image10.png)
 
 If the Status Message window did not come up, do the following:
 
 From the SOCET SET menu bar, select `Tools > Status Message`.
 
-![](media/image14.png)
-<a name="createasocetsetproject"></a>
+![](media/image11.png)
+ <a name="createasocetsetproject"></a>
 
 # 6\. Create a SOCET SET Project
 
@@ -441,7 +471,7 @@ For HiRISE stereo processing, create a project in Geographic Coordinates, using 
 
 From the SOCET SET menu bar, select `“Project” > “Create/Edit Project”`.
 
-![](media/image15.png)
+![](media/image12.png)
 
 <a name="createanewproject"></a>
 
@@ -449,7 +479,7 @@ From the SOCET SET menu bar, select `“Project” > “Create/Edit Project”`.
 
 Select `“File” > “New”`
 
-![](media/image16.png)
+![](media/image13.png)
 
 <a name="setthedatum"></a>
 
@@ -457,15 +487,15 @@ Select `“File” > “New”`
 
 1. Press the box next to the datum field to bring up the `“Select a Datum”` window.
 
-	![](media/image17.png)
+	![](media/image14.png)
 	
 2.  Right-Click on the down arrow in the selection window to display drop-down box of options.
 	
-	![](media/image18.png)
+	![](media/image15.png)
 	
 3. Scroll about 90% down the list, *or* press the letter M to skip down the list to the datums starting with the letter M. Select `Mars2000` and then press `OK`.
 	
-	![](media/image19.png) ![](media/image20.png)
+	![](media/image16.png) ![](media/image17.png)
 
 <a name="setthecoordinatesystem"></a>
 
@@ -478,39 +508,41 @@ The reference latitude and longitude coordinates can be found in the SOCET SET p
  1. Use a text editor to open `<ProjectName>_SS_statistics.lis`. For columnGuest Facility Users, this file is located in `Z:\\<ProjectName>` and
     named `<ProjectName>_SS_statistics.lis`.
  	
- 	![](media/image21.png)
+ 	![](media/image18.png)
  	
  2. On the Create/Edit Project window, Left-Click on the down arrow next to Coordinate System name to display drop-down box of options and select Geographic.
  
- 	![](media/image22.png) ![](media/image23.png)
+ 	![](media/image19.png) ![](media/image20.png)
  	
  3. You will be prompted to enter a reference point within the project in Degrees Minutes Seconds (DMS) format. Enter the coordinate listed in `<ProjectName>_SS_statistics.lis` file generated by `hidata4socet.pl`. Then press `OK`.
 
-	![](media/image24.png)
+	![](media/image21.png)
 	
 4. Do not close `<ProjectName>_SS_statistics.lis` yet. It is needed again, below.
 
 5. Keep the default Lat/Lon Format definition: DD:MM:SS
+	
 	> Note: We’ve tried using a lat/lon format of decimal degrees, but found in some cases the lat/lon format is in DMS regardless. So we are sticking with DMS throughout SOCET SET processing.
 	
-	![](media/image25.png)
+	![](media/image22.png)
 
 6. Keep the default Units definition: Meters
 
-	![](media/image26.png)
+	![](media/image23.png)
 
 <a name="selectaverticalreference"></a>
 
 ## 6.5\. Select a vertical reference
 
-1. Press the “Ellipsoid” radio button (this should be the default).
+1. Press the `Ellipsoid` radio button (this should be the default).
 
-	![](media/image27.png)
+	![](media/image24.png)
 	
 2. For the Min and Max Ground Elevations, enter the minimum and maximum elevations listed in the project statistics file generated by `hidata4socet.pl <ProjectName>_SS_statistics.lis`.
+	
 	> Note: A rough estimate of the expected elevation range over the project area is all that is needed.
 
-	![](media/image28.png)
+	![](media/image25.png)
 	
 3. Now close `<ProjectName>_SS_statistics.lis`.
 
@@ -520,26 +552,28 @@ The reference latitude and longitude coordinates can be found in the SOCET SET p
 
 1. Press the box next to the Location field to bring up a selection window.
 
-	![](media/image29.png)
+	![](media/image26.png)
 	
 2. Press `Edit Locations` to add a directory/folder to the File Location list.
 
-	![](media/image30.png)
+	![](media/image27.png)
 	
 3. The WordPad editor will be initiated. **Scroll to the bottom of the file.** Enter your desired location/folder name following the format of the location.list file, then save and exit from WordPad.
+    
     >Note: (1) Do not use tab in editing the File locations information
     as it will lead to errors in intrepretation by SOCET SET. **(2) We
     scroll to the bottom of the list because the top three lines define
     a default images folder, and the default should not be changed.**
 
-	![](media/image31.png)
+	![](media/image28.png)
 
 4. From the File Location window (it remained open while editing the location.list file), you can now scroll to the bottom of the list and select your location/folder for the project to store and create images in.
+
 	> Note: If your folder name is not listed, press `Cancel` and reopen the file (by pressing the box next to Location field) to see your folder name.
 
 	> Note: Upon data entry the window may report that there is “no such directory”, it is safe to ignore this prompt and continue. (The directory will be created for you once project creation is complete.)
 	
-	![](media/image32.png)
+	![](media/image29.png)
 
 <a name="createtheprojectfilesandfolders"></a>
 
@@ -547,27 +581,27 @@ The reference latitude and longitude coordinates can be found in the SOCET SET p
 
 1. Select `File > Save As`.
 
-	![](media/image33.png)
+	![](media/image30.png)
 	
 2. Enter the name of the project in the pop-up window, then press “OK”.
 
-	![](media/image34.png)
+	![](media/image31.png)
 	
 	If the images folder did not previously exist (set in the previous section), SOCET SET will now create it, along with the data folder.
 	For an elevation range below -300 meters, or greater than 10000 meters, you will get a warning message. This warning can be ignored for non-Earth projects.
 	
-	![](media/image35.png)
+	![](media/image32.png)
 	
 3. Select `File > Exit`.
 	
-	![](media/image36.png)**<a name="loadproject"></a>
+	![](media/image33.png)<a name="loadproject"></a>
 
 #7\. Load Project
 
 1. From the SOCET SET menu bar, select `File > Load Project`.
-![](media/image36.png)
+![](media/image34.png)
 2. From the pop-up window, scroll to find your project (the list of projects is in alphabetical order), select it and press `OK`.
-![](media/image37.png)<a name="transferfilestosocetsetworkstation"></a>
+![](media/image35.png)<a name="transferfilestosocetsetworkstation"></a>
 
 #8\. Transfer Files to SOCET SET Workstation
 
@@ -595,7 +629,7 @@ It is strongly recommended that the `*.raw`, `*keywords.lis` and `campt*.prt` fi
 1. Bring up Windows Explorer and navigate to `E:\\IMAGES\\<ProjectName>`.
 2. Create a folder in `E:\\IMAGES\\<ProjectName>` and name it ISIS.
 
-![](media/image38.png)
+![](media/image36.png)
 
 <a name="transferimagesandkeywordsfilesinto`e:\\images\\<projectname>\\isis`"></a>
 
@@ -607,7 +641,7 @@ It is strongly recommended that the `*.raw`, `*keywords.lis` and `campt*.prt` fi
     in `Z:\\<ProjectName>`.
 4. Note that there are no subfolders under `E:\\<ProjectName>\\ISIS`.
 
-![](media/image39.png)
+![](media/image37.png)
 
 <a name="transfermoladata"></a>
 
@@ -617,53 +651,60 @@ It is strongly recommended that the `*.raw`, `*keywords.lis` and `campt*.prt` fi
 2. Open a second Windows Explorer window, and navigate into `Z:\\<ProjectName>`.
 3. Copy the `MOLA_DEM` and `MOLA_TRACKS` folders from `Z:\\<ProjectName>` into `D:\\DATA\\<ProjectName>`.
 
-![](media/image40.png)<a name="importpushbroom/linescannerimages"></a>
+![](media/image38.png)<a name="importpushbroom/linescannerimages"></a>
 
 # 9\. Import Pushbroom/Linescanner Images
 
 1. Select `USGS Tools > Imports > Import Pushbroom`.
-![](media/image41.png)
+
+	![](media/image39.png)
+	
 2. From the USGS Import Pushbroom window, if the project listed is your current project confirm the Project by clicking the `Project File` checkbox. Otherwise press `Project File…` to bring up the `Project_Selection` window, select the current project, and press `OK`.
-![](media/image42.png) ![](media/image43.png)
+	![](media/image40.png) ![](media/image41.png)
+	
 3. Press `Image Path…` and navigate to the project’s `E:\\IMAGES/<ProjectName>/ISIS` folder. Then press `OK`.
 >Note: The ISIS folder MUST contain the `<image>_keyword.lis` and `<image>`.raw files.
-![](media/image44.png)
+
+	![](media/image42.png)
+	
 4. Either select Individually the images required for the project or use the `Select All` button to import all the images in the list.
-![](media/image45.png)
+	
+	![](media/image43.png)
+	
 5. Press `Execute`, and the utility will populate then execute program `import_pushbroom` to build the required images and project support files.
-> *Note: This utility expects that the image name and the keywords file
-> are in agreement with each other, with “\_keyword” appended to the
-> base file name. For example, An Image file named “Image\_123.raw”
-> should have an associated keywords file of “Image\_123\_keyword.lis”.*
->
-> *If your import fails then please verify that the naming convention is
-> correct.*
+	> Note: This utility expects that the image name and the keywords file are in agreement with each other, with `_keyword` appended to the base file name. For example, An Image file named `Image_123.raw` should have an associated keywords file of `Image_123_keyword.lis`.
+	
+	If your import fails then please verify that the naming convention is correct.
+	
 6. Close the Command Prompt Window when import is complete for all images selected.<a name="loadimages"></a>
 
 #10\. Load Images
 
 1. From the SOCET SET menu bar, select `File > Load Images`.
-![](media/image46.png)
+
+	![](media/image44.png)
+	
 2. Select a Left and Right Image to display in the stereo monitor by clicking on the image id in the Left and Right panels. (Selected images will be highlighted.)
-![](media/image47.png)
-> Note:
->
-> 1\) For image display, it does not matter which image you choose for the
-> left or right “eye”. SOCET SET will align the images for best stereo
-> viewing regardless of the order selected, however, you will notice a 180
-> degree rotation of the stereo pair depending on the order you select the
-> images.
->
-> 2\) The Refresh button only refreshes the list of images, it does not
-> actually reload images. Press the “Refresh” button if there are newly
-> created images not showing up on the list.
+	
+	![](media/image45.png)
+	
+	> Note: 
+	    
+	> 1. For image display, it does not matter which image you choose for the left or right “eye”. SOCET SET will align the images for best stereo viewing regardless of the order selected, however, you will notice a 180 degree rotation of the stereo pair depending on the order you select the images.
+
+	> 2. The Refresh button only refreshes the list of images, it does not actually reload images. Press the “Refresh” button if there are newly created images not showing up on the list.
 
 3. Under `View Control Panel` settings: Ensure that `View = 1` and that `Load Point` is selected.
-![](media/image48.png)
+
+	![](media/image46.png)
+	
 4. Press `Load`.
-![](media/image49.png)
+
+	![](media/image47.png)
+	
 5. Press `Close`
-![](media/image50.png)<a name="establishstereodisplaysettings"></a>
+
+	![](media/image48.png)<a name="establishstereodisplaysettings"></a>
 
 # 11\. Establish Stereo Display Settings
 
@@ -673,7 +714,7 @@ It is strongly recommended that the `*.raw`, `*keywords.lis` and `campt*.prt` fi
 
 Below is an example of the settings typically used for View 1, and may vary depending on system and data uniqueness. These settings are to be established on the View 1 window (the stereo display monitor).
 
-![](media/image51.png)
+![](media/image49.png)
 
 <a name="trackingsensitivity"></a>
 
@@ -686,33 +727,50 @@ Also, if SOCET SET crashes, the tracking sensitivity values are typically lost, 
 must reset the values.
 
 1. From the SOCET SET menu bar, select `Preferences > Tracking Sensitivity`.
-    ![](media/image52.png)
+
+    ![](media/image50.png)
+    
 2. In the diagonal of the upper matrix, enter 0.1, 0.1, **-**0.1 for X, Y and Z motion, respectively, and zeros everywhere else. Then press `Close`. *Note that the Z motion is a negative value.*
-    ![](media/image53.png)
+
+    ![](media/image51.png)
+    
 3. Press `Yes` on the pop-up window to save the new values for future sessions.
-    ![](media/image54.png)<a name="importmolaarcgriddtm"></a>
+    ![](media/image52.png)<a name="importmolaarcgriddtm"></a>
 
 # 12\. Import MOLA ArcGrid DTM
 
  1. From
     the SOCET SET menu bar, select `Preparation > Import > Terrain > ArcGrid`.
-    ![](media/image55.png)
+    
+    ![](media/image53.png)
+    
 2. Press the button next to the `Input ASCII ARC GRID File` field to bring up a file selection window.
-    ![](media/image56.png)
+    
+    ![](media/image54.png)
+    
 3. Navigate to `D:\\DATA\\<ProjectName>\\MOLA_DEM`. Select `<ProjectName>_mola.asc`, and press `Open`.
-    ![](media/image57.png)
+    
+    ![](media/image55.png)
+    
 4. Enter output DTM File name.
 
     > The easiest way is to copy/paste the input name without the .asc extension.
     
     > Then press the return key and SOCET SET will automatically add the path and dth extension.
-    ![](media/image58.png)
+    
+    ![](media/image56.png)
+    
 5. Set the Cell size Format to Decimal Degrees. Right-Click on down arrow to display drop-down box of options and select Decimal Degrees.
-    ![](media/image59.png)
+    
+    ![](media/image57.png)
+    
 6. Press `Start` to import the MOLA ARC Grid.
-    ![](media/image60.png)
+   
+    ![](media/image58.png)
+    
 7. Select `File > Exit` when import is finished.
-    ![](media/image61.png)
+    
+    ![](media/image59.png)
 
 <a name="verifymoladtmimport"></a>
 
@@ -721,38 +779,65 @@ must reset the values.
 Display the MOLA DTM as contours using Interactive Terrain Edit (ITE) to verify the import.
 
 1. From the SOCET SET menu bar, select `Extraction > Terrain > Interactive Edit`.
-    ![](media/image62.png)
-2.  Select `File > `Open DTM…` on the ITE window.
-    ![](media/image63.png)
+    
+    ![](media/image60.png)
+    
+2.  Select `File > Open DTM…` on the ITE window.
+    
+    ![](media/image61.png)
+    
 3.  Select `<ProjectName>_mola` and press `OK`.
-    ![](media/image64.png)
+    
+    ![](media/image62.png)
+    
 4.  Press the `Setup DTM Graphics` icon on the ITE window.
-    ![](media/image65.png)
+    
+    ![](media/image63.png)
+    
 5.  On the Preferences window, Left-Click on down arrow next to the Mode field to display drop-down box of options, and select
     Editable Contours.
-    ![](media/image66.png)
+    
+    ![](media/image64.png)
+    
 6. Set the Contour Interval field to 50.0, and press `OK`.
-    ![](media/image67.png)
+    
+    ![](media/image65.png)
+    
 7.  Press the `Draw Terrain Graphics` icon on the ITE window. The MOLA contours will be drawn on the View 1 (stereo display).
-    ![](media/image68.png)
+    
+    ![](media/image66.png)
+    
 8.  When the MOLA Grid import is verified, select `File > Exit` on the ITE window.
-    ![](media/image69.png)<a name="importmolatracksshapefile"></a>
+    
+    ![](media/image67.png)
+  <a name="importmolatracksshapefile"></a>
 
 # 13\. Import MOLA TRACKS Shapefile
 
 1. From the SOCET SET menu bar, select `Preparation > Import > Features > Shapefile`.
-    ![](media/image70.png)
+    
+    ![](media/image68.png)
+    
 2.  Select `File > Open Shapefiles…` in the Shapefile Import window.
-    ![](media/image71.png)
+    
+    ![](media/image69.png)
+    
 3.  Navigate to `D:\\DATA\\<ProjectName>\\MOLA\_TRACKS`. Select `<ProjectName>Z.shp`, and press `Open`.
-    ![](media/image72.png)
+    
+    ![](media/image70.png)
+    
 4. Enter the Output FDB name without an extension. Then press the enter
     key and SOCET SET will add the project data path and file extension.
-    ![](media/image73.png)
+    
+    ![](media/image71.png)
+    
 5. Turn on radio button for `Generate New File`, and press `Start` to import the MOLA Track Points.
-    ![](media/image74.png)
+    
+    ![](media/image72.png)
+    
 6.  Select `File > Exit` when import is finished.
-    ![](media/image75.png)
+    
+    ![](media/image73.png)
 
 <a name="verifymolatrackimport"></a>
 
@@ -762,52 +847,73 @@ Display the MOLA Track points using Feature Extraction (FE) to verify
 the import.
 
 1. From the SOCET SET menu bar, select `Extraction > Feature > Feature Extraction`.
-    ![](media/image76.png)
+    
+    ![](media/image74.png)
+    
 2.  Select `File` > Open FDB…` in the FE window.
-    ![](media/image77.png)
+    
+    ![](media/image75.png)
+    
 3.  Select `<ProjectName>_mola_tracks`, then press `OK`.
-    ![](media/image78.png)
+    
+    ![](media/image76.png)
+    
 4.  The Feature Extraction tool should have defaulted to `Auto Draw` On, and the Tracks should be drawn on View 1. If not, press the `Draw` icon to draw the Tracks.
-    ![](media/image79.png)
+    
+    ![](media/image77.png)
+    
 5.  When the MOLA Track import is verified, select `File > Exit` on the FE window.
-    ![](media/image80.png)<a name="backuporiginalimagesupportfiles"></a>
+    
+    ![](media/image78.png)<a name="backuporiginalimagesupportfiles"></a>
 
 # 14\. Backup Original Image Support Files
 
 Before beginning the image control procedure, store a copy of the original (a-priori) support files in a subfolder of the project’s data folder named `<ProjectName>_Original`. Throughout the control procedure, we will copy the contents of this subfolder back into the project’s data folder for a clean adjustment, or to reset the support files if an adjustment diverges.
 
 1. From the SOCET SET menu bar, select `USGS Tools > Backup Orientation`.
-    ![](media/image81.png)
+    
+    ![](media/image79.png)
+    
 2. **Make sure the current project name is listed in the Project field.
     If not, press “Project” to select the current project, then
     press “OK”.** (Otherwise the backup will be made in, and for, the
     wrong project!)
-    ![](media/image82.png)
-    ![](media/image83.png)
+    
+    ![](media/image80.png)
+    ![](media/image81.png)
+    
 3. Replace **Backup_0** with **_Original** in the Local folder name field.
-    ![](media/image84.png)
+    
+    ![](media/image82.png)
+    
 4. Press `Backup`.
-    ![](media/image85.png)<a name="setupofextractioncursorforbeginners"></a>
+    
+    ![](media/image83.png)<a name="setupofextractioncursorforbeginners"></a>
 
 # 15\. Setup of Extraction Cursor For Beginners
 
 Experienced operators will normally use a very small dot for their extraction cursor (also known as a floating mark), but this type of floating mark will usually prove to cause eye fatigue and pointing errors for novice operators. The following is a recommendation only and not crucial to stereo processing.
 
 1. From the SOCET SET menu bar, select `Preferences > Cursor/Graticle Editor`.
-    ![](media/image86.png)
+
+    ![](media/image84.png)
+    
 2. The following window will become active.
-    ![](media/image87.png)
+    
+    ![](media/image85.png)
+    
 3.  The following recommended settings will yield the cursor shown below:
 
-```
-Cursor Style 			Cross
-Color 					Yellow, or a Color Highly Visible on BW image
-Center Point 			On
-Cursor Size 			99
-Break Size 			20
-Circle Radius 		1
-```
-![](media/image88.png)
+  | Cursor Style 		|	Cross |
+|-------------------|--------|
+|Color 				|	Yellow, or a Color Highly Visible on BW image|
+|Center Point 		|	On|
+|Cursor Size 			|	99|
+|Break Size 			|	20|
+|Circle Radius 		|	1 |
+
+  ![](media/image86.png)
+	
 4. Select `File > Exit` on the Cursor/Graticule Editor window.<a name="determinenadir-mostimageforimagecontrol"></a>
 
 #16\. Determine Nadir-Most Image for Image Control
@@ -815,7 +921,7 @@ Circle Radius 		1
 During the Relative Orientation and Vertical Adjustment to MOLA image control stages, we will hold the nadir-most image. To determine which is
 the nadir most, use a text editor to open the `campt_<image>.prt` files in `E:/IMAGES/<ProjectName>/ISIS`, and make note of the image with the smallest Emission Angle.
 
-![](media/image89.png)<a name="imagecontroloverviewandnamingconvention"></a>
+![](media/image87.png)<a name="imagecontroloverviewandnamingconvention"></a>
 
 #17\. Image Control Overview and Naming Convention
 
@@ -845,24 +951,26 @@ In the Relative Orientation stage we will remove the Y-parallax between the ster
 
 ##18.1\. Multi-Sensor Triangulation Setup
 1. From the SOCET SET menu bar, select `Preparation > Multi-Sensor Triangulation`.
-    ![](media/image90.png)
+
+    ![](../media/image88.png)
+    
 2. Press the box next to the `Triangulation file` field to bring up a file selection window.
-    ![](media/image91.png)
+    ![](../media/image89.png)
 3. Enter `<ProjectName>_Relative` as the name of triangulation file and press `Save`.
-    ![](media/image92.png)
+    ![](../media/image90.png)
 4. Press `Setup`.
-    ![](media/image93.png)
+    ![](../media/image91.png)
 5. In the Setup window, press `Add`.
-    ![](media/image94.png)
+    ![](../media/image92.png)
     
     > Note that in the Setup Window, the Ground Point File: (to be created) will automatically be named after the project name.
 6. In the Strip ID Sequence box, use the default value of 1, and press `OK`.
-    ![](media/image95.png)
+    ![](../media/image93.png)
 7. You will be prompted to Select Support Files. Do this by highlighting each image in the `Available` list and moving them to
     `Selected` list via the arrow buttons. Press `OK` when done.
-    ![](media/image96.png)
+    ![](../media/image94.png)
 8. The selected images are now listed in the Setup window. Select the nadir-most image, and press `Image Data…`.
-    ![](media/image97.png)
+    ![](../media/image95.png)
 9. In the Image Data window:
 
     a.  make sure no check boxes are checked in the Adjust field.
@@ -876,9 +984,9 @@ In the Relative Orientation stage we will remove the Y-parallax between the ster
 	> 1) Not allowing any parameters to adjust holds this image to it’s a-priori position and pointing.
 
 	> 2) Please ignore the values listed in the Accuracy field, as they may not be applicable to the setup in certain cases
-![](media/image98.png)
+![](../media/image96.png)
 10. Go back to the Setup window. Select the Support file of the other image, and press `Image Data…`.
-![](media/image99.png)
+![](../media/image97.png)
 11. In the Image Data window:
  
     a.  Turn on the check boxes for the parameters listed below, and enter the corresponding accuracy values. (All other parameters are off. If a parameter is checked, it will be allowed to adjust. If it is not checked, it will remain unchanged when the triangulation is run.)
@@ -886,7 +994,7 @@ In the Relative Orientation stage we will remove the Y-parallax between the ster
     b.  Turn on radio button `Selected Image(s) Only` in the `Apply To` section.
 
     c.  Press `OK`.
- ![](media/image100.png)
+ ![](../media/image98.png)
 	
 	| Parameter         | Accuracy   |
 	|-------------------|------------|
@@ -900,10 +1008,10 @@ In the Relative Orientation stage we will remove the Y-parallax between the ster
 
 12. Press `OK` in the Setup window.
 
-    ![](media/image101.png)
+    ![](../media/image99.png)
 
 13. Select `File > Save Triangulation File` in the Automated Triangulation window.
-    ![](media/image102.png)
+    ![](../media/image100.png)
 
 <a name="tiepointdistribution"></a>
 
@@ -912,7 +1020,7 @@ In the Relative Orientation stage we will remove the Y-parallax between the ster
 Using Interactive Point Measurement (details below), we will measure ***two*** “tie points” per region, as distributed in 8 regions shown here, for a minimum of 16 points. This point distribution is called “Buddy Points”, and aids in highlighting poor image measurements when solving a bundle adjustment.
 
 > NOTE: We want to convert as many of these tie-points to z-only control in the Vertical Adjustment to MOLA stage, ***so when possible avoid steep slopes areas.***
-![](media/image103.png)
+![](../media/image101.png)
 
 <a name="interactivepointmeasurementsetup"></a>
 
@@ -921,11 +1029,11 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 1. Ensure that the `View 1` window in the stereo display is set for stereo mode.
 2. Be seated squarely in front of the stereo display (with stereo viewing glasses).
 3. Press `Interactive Point Measurement` from the Automated Triangulation window.
-    ![](media/image104.png)
+    ![](../media/image102.png)
 4. Press `Settings` in the Interactive Point Measurement (IPM) window.
-    ![](media/image105.png)
+    ![](../media/image103.png)
 5. In the Settings for IPM window, check the `Auto Img List` box, then press “Close”.
-    ![](media/image106.png)
+    ![](../media/image104.png)
     
 <a name="manualtiepointmeasurement"></a>
 
@@ -937,31 +1045,31 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
     b.  Select “Add” in the pop-up window.
 
-    ![](media/image107.png)
+    ![](../media/image105.png)
 
 2.  On the TopoMouse, use the zoom out button (repeatedly), to view full extents of the stereo model.
 
-    ![](media/image108.png)
+    ![](../media/image106.png)
 
 3. Move cursor to first (or next) region for tie point measurement.
 
-    ![](media/image109.png)
+    ![](../media/image107.png)
 
 4.  Use TopoMouse “Zoom in” button (repeatedly) to set view to approximately 8:1 ratio.
 
-    ![](media/image110.png)
+    ![](../media/image108.png)
 
 5.  Locate an area where terrain is relatively continuous with minimal slope, and move extraction cursor to that location.
 
-    ![](media/image111.jpeg)
+    ![](../media/image109.jpeg)
 
 6.  In the IPM window, lock the Left image by checking its Lock box.
 
-    ![](media/image112.png)
+    ![](../media/image110.png)
 
 7. Clear parallax by moving the Right image only and place the extraction cursor on the ground. You may use the Z wheel to fine-tune the height adjustment of the extraction cursor after Y-parallax is removed.
 
-    ![](media/image113.png)
+    ![](../media/image111.png)
 
     >Note: You need to practice the placement of the cursor on the
     ground several times, until you have clear sense of when it is above
@@ -969,19 +1077,19 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
 8. Use the TopoMouse “Zoom In” button (repeatedly) to set view to 1:1 ratio.
 
-    ![](media/image114.png)
+    ![](../media/image112.png)
 
 9.  In the IPM window, Unlock the Left image by unchecking its Lock box.
 
-    ![](media/image115.png)
+    ![](../media/image113.png)
 
 10. Refine the extraction cursor position to a highly discernible location that is representative of surrounding terrain and free of high relief or slope. **Do not measure edges of shadows**, because shadows “move” between image scenes, and the extraction cursor will not be truly on the ground.
 
-    ![](media/image116.jpeg)
+    ![](../media/image114.jpeg)
 
 11. In the IPM window, lock the Left image by checking its Lock box.
 
-    ![](media/image112.png)
+    ![](../media/image115.png)
 
 12. Refine the parallax removal (at ground level) by moving the Right image only. In other words, put the dot on the ground.
 
@@ -995,11 +1103,11 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
     >Note: Sample stores the measurement in computer memory only.
     *After Sample is pressed, both images will be locked and measured.*
 
-    ![](media/image117.png)
+    ![](../media/image116.png)
 
 14. Press `Save` on the IPM window to write the measurement to disk.
 
-    ![](media/image118.png)
+    ![](../media/image117.png)
 
 15. Start measurement of second (buddy) point in the same region:
 
@@ -1007,13 +1115,13 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
     b.  Select `Add` in the pop-up window.
 
-    ![](media/image119.png)
+    ![](../media/image118.png)
 
 16. Move the extraction cursor to a new location in the current field of view.
 
 17. In the IPM window, lock the Left image by checking its Lock box.
 
-    ![](media/image112.png)
+    ![](../media/image119.png)
 
 18. Refine the parallax removal (at ground level) by moving the Right
     image only. In other words, put the dot on the ground.
@@ -1025,11 +1133,11 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
 19. Press `Sample` on the IPM window to measure the (buddy) point.
 
-    ![](media/image117.png)
+    ![](../media/image120.png)
 
 20. Press `Save` on the IPM window to write the measurement to disk.
 
-    ![](media/image118.png)
+    ![](../media/image121.png)
 
 21. **Go To: Step 1 of this section (17.4 Manual Tie Point Measurement),
     and repeat this procedure for each of the regions defined in 17.2
@@ -1037,7 +1145,7 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
 22. After completing the measurement process for all 8 regions (16 points), press `Close` on the IPM window.
 
-    ![](media/image120.png)
+    ![](../media/image122.png)
 
 <a name="bundleadjustment"></a>
 
@@ -1046,15 +1154,15 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 1.  Return to the Automated Triangulation / Full Block menu in the MST,
     and activate the adjustment procedure by pressing `Solve`.
 
-    ![](media/image121.png)
+    ![](../media/image123.png)
 
 2.  The `Simultaneous Solve` window will open, along with a `Backup` pop-up window. Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image124.png)
 
 3.  In the `Simultaneous Solve` window, press `Start` to perform the bundle adjustment.
 
-    ![](media/image123.png)
+    ![](../media/image125.png)
 
 4.  Once the adjustment is completed, the `Simultaneous Solve` window will be updated with a report of: Number of ground points generated, solution redundancy, and most importantly the RMS residual error (in Image pixels).
 
@@ -1065,33 +1173,33 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
     Press “Results” in the “Simultaneous Solve” window to review the
     error of individual point measurements.
 
-    ![](media/image124.png)
+    ![](../media/image126.png)
 
 5.  Points in the Residuals window are grouped by Type, and automatically sorted from highest to lowest residual. The Line and Sample fields list the point measurement errors in pixels. In a Relative Orientation, all points are Tie, so inspecting the top of the list will suffice.
 
-    ![](media/image125.png)
+    ![](../media/image127.png)
 
 6. **If points have pixel errors greater than 2.0 pixels, SKIP TO: 17.6 Point Re-Measurement Process. Otherwise, continue to the next step.**
 
 7.  If the image RMS is < \~0.6 pixels, and the maximum point measurement error is < 2.0 pixels, then press “Close” on the Multi-Sensor Triangulation Residuals window.
  
-    ![](media/image126.png)
+    ![](../media/image128.png)
 
 8. Press `Save` on the simultaneous solve window.
 
-    ![](media/image127.png)
+    ![](../media/image129.png)
 
 9.  Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image130.png)
 
 10. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image129.png)
+    ![](../media/image131.png)
 
 11. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image130.png)
+    ![](../media/image132.png)
 
     Relative Orientation is now complete!
 
@@ -1109,12 +1217,12 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
     down to select multiple points.) Then press `Re-measure Point(s)…`.
     The re-measure point window will now open with the points selected.
 
-    ![](media/image131.png)
+    ![](../media/image133.png)
 
 2.  Left-Click on the point to re-measure. The View 1 (stereo display)
     will display the current point measurement.
 
-    ![](media/image132.png)
+    ![](../media/image134.png)
 
 3.  You have an option of relocating the point or clearing parallax:
 
@@ -1126,14 +1234,14 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
 	> NOTE: Un-checking a Measured box will also un-Lock the image so it is free to move using the TopoMouse.
 
-	![](media/image133.png)
+	![](../media/image135.png)
 
 4.  If you are re-locating the point, place the extraction cursor on the
     feature in the Left image that you would like to measure. Then Lock
     the Left image by checking the box in the Lock field for the
     Left image.
 
-    ![](media/image134.png)
+    ![](../media/image136.png)
 
 5.  For either option (re-locating the point, or removing residual
     parallax), clear the parallax by moving the Right image only (i.e.,
@@ -1141,31 +1249,31 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
 
 6.  Press `Sample` to collect the point measurement.
 
-    ![](media/image135.png)
+    ![](../media/image137.png)
 
 7.  Press `Save` to write the measurement to disk.
 
-    ![](media/image136.png)
+    ![](../media/image138.png)
 
 8.  Repeat re-measurement process for remaining points in the list. (Go
     back to step 2.)
 
 9.  Press `Close` after all points in the list are re-measured.
 
-    ![](media/image137.png)
+    ![](../media/image139.png)
 
 10. Press `Close` on the Multi-Sensor Triangulation Residuals window.
 
-    ![](media/image138.png)
+    ![](../media/image140.png)
 
 11. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image139.png)
+    ![](../media/image141.png)
 
 12. Press `Residuals` on the Simultaneous Solve window and make sure no
     individual point has an error greater than 2 pixels.
 
-    ![](media/image140.png)
+    ![](../media/image142.png)
 
 13. **If there are points with larger than 2 pixel errors, Go To: Step 1
     of this section (17.6 Point Re-Measurement Process) and further
@@ -1177,57 +1285,57 @@ Using Interactive Point Measurement (details below), we will measure ***two*** �
     computer memory. First press `Close` on the Multi-Sensor
     Triangulation Residuals window.
 
-    ![](media/image138.png)
+    ![](../media/image143.png)
 
 15. Press `Close` on the Simultaneous Solve window. (Do Not
     Press `Save`.)
 
-    ![](media/image141.png)
+    ![](../media/image144.png)
 
 16. Press `No` to Saving Files in the Done pop-up window.
 
-    ![](media/image142.png)
+    ![](../media/image145.png)
 
 17. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image146.png)
 
 18. From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/image147.png)
 
 
 19. Press `Solve` on the Automatic Triangulation window. (The
     triangulation file, ProjectName\_Relative, should
     load automatically.)
 
-    ![](media/image144.png)
+    ![](../media/image148.png)
 
 20. Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image149.png)
 
 21. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image145.png)
+    ![](../media/image150.png)
 
 22. If the Image (pixels) RMS is < \~0.6 pixels, Press `Save` on the
     Simultaneous Solve window.
 
-    ![](media/image146.png)
+    ![](../media/image151.png)
 
 23. Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image152.png)
 
 24. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image153.png)
 
 25. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image154.png)
 
     Relative Orientation is now complete!
 
@@ -1241,26 +1349,26 @@ should now have a parallax-free stereo model.
 
 1.  From the SOCET SET menu bar, select `File > Load Images`.
 
-	![](media/image46.png)
+	![](../media/image155.png)
 
 2.  In the Image Loader window, select the Left and Right Image to
     display by clicking on the image id in the Left and Right panels.
     (Selected images will be highlighted.)
 
-	![](media/image47.png)
+	![](../media/image156.png)
 
 3.  Under `View Control Panel` settings: Ensure that `View = 1` and that
     `Load Point` is selected.
 
-	![](media/image48.png)
+	![](../media/image157.png)
 
 4. Press `Load`.
 
-	![](media/image49.png)
+	![](../media/image158.png)
 
 5. Press `Close”`
 
-	![](media/image50.png)
+	![](../media/image159.png)
 
 <a name="backuprelativeorientationresults"></a>
 
@@ -1272,26 +1380,26 @@ of tie points.
 
 1. From the SOCET SET menu bar, select `USGS Tools > Backup Orientation`.
 
-    ![](media/image81.png)
+    ![](../media/image160.png)
 
 2.  **Make sure the current project name is listed in the Project field.
     If not, press “Project” to select the current project, then
     press “OK”.** (Otherwise the backup will be made in, and for, the
     wrong project!)
 
-    ![](media/image82.png)
+    ![](../media/image161.png)
 
-    ![](media/image83.png)
+    ![](../media/image162.png)
 
 3.  Replace `Backup_0` with `_Relative` in the Local folder
     name field. The backup folder will be
     named `<ProjectName>_Relative`.
 
-    ![](media/image148.png)
+    ![](../media/image163.png)
 
 4.  Press `Backup`.
 
-    ![](media/image149.png)<a name="imagecontrolstage2:verticaladjustmenttomola"></a>
+    ![](../media/image164.png)<a name="imagecontrolstage2:verticaladjustmenttomola"></a>
 
 # 19\. Image Control Stage 2: Vertical Adjustment to MOLA
 <a name="updatetiepointstoverticalzcontrol"></a>
@@ -1312,18 +1420,18 @@ correct files. The following steps detail the procedure.
 1.  From the SOCET SET menu bar, select `USGS Tools > Add
     Vertical Control`.
 
-    ![](media/image150.png)
+    ![](../media/image165.png)
 
 2.  If the project file listed in the `Project File` field is correct,
     check the box next to the Project File field to confirm it.
     Otherwise, press the “Project File…” button to bring up the list of
     projects and select the project from the list.
 
-    ![](media/image151.png)
+    ![](../media/image166.png)
 
 3.  The input ATF File should be `<ProjectName>_Relative.atf`. Either confirm the “ATF File” listed is correct by checking its check box, or press the “ATF File…” button to select `<ProjectName>_Relative.atf.` (The Ground Point File (GPF) is also listed. It should be `<ProjectName>.gpf`.)
 
-	![](media/image152.png)
+	![](../media/image167.png)
 
 4.  The input Grid File should be `<ProjectName>_mola.asc` located
    in the `MOLA_DEM` folder. Either confirm the `Grid File` listed is
@@ -1331,7 +1439,7 @@ correct files. The following steps detail the procedure.
    button to
    select `D:\\DATA\\<ProjectName>\\MOLA_DEM\\<ProjectName>_mola.asc`.
 
-	![](media/image153.png)
+	![](../media/image168.png)
 
 5.  The input Track File should be `<ProjectName>.tab` located in
     the `MOLA_TRACKS` folder. Either confirm the `Track File` listed is
@@ -1340,16 +1448,16 @@ correct files. The following steps detail the procedure.
     (Note: If a Track File does not exist, keep the Track File field
     blank and check the confirmation box.)
 
-    ![](media/image154.png)
+    ![](../media/image169.png)
 
 6.  Press `Execute`. (If the Execute button is not activated please
     check the confirmation checkboxes.)
 
-    ![](media/image155.png)
+    ![](../media/image170.png)
 
 7.  Close the window via the upper-right close button.
 
-    ![](media/image156.png)
+    ![](../media/image171.png)
 
 <a name="restoreoriginala-priorisupportfiles"></a>
 
@@ -1363,17 +1471,17 @@ correct files. The following steps detail the procedure.
     there is no harm copying the extraneous files, and it is quickest to
     just select all the files.
 
-    ![](media/image157.png)
+    ![](../media/image172.png)
 
 2.  Move up one folder so you are now in `D:\\DATA\\<ProjectName>`,
     and paste the files.
 
-    ![](media/image158.png)
+    ![](../media/image173.png)
 
 3.  In the pop-up window, check the box in the lower left corner to “do
     this for the next 3 conflicts”, then select “Copy and Replace”.
 
-    ![](media/image159.png)
+    ![](../media/image174.png)
 
 4.  Close the Windows Explorer window.
 
@@ -1384,7 +1492,7 @@ correct files. The following steps detail the procedure.
 1.  From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/image175.png)
 
 2.  Select `File > Save Triangulation File As…` in the Automated
     Triangulation window.
@@ -1394,27 +1502,27 @@ correct files. The following steps detail the procedure.
     changes will be made to the Setup, however, we will provide a more
     meaningful name to the ATF file.
 
-    ![](media/image160.png)
+    ![](../media/image176.png)
 
 3.  In the pop-up window, enter `<ProjectName>_Rel_VertCtrl`, and
     press `OK`.
 
-    ![](media/image161.png)
+    ![](../media/image177.png)
 
 4.  Press `Solve` in the Automated Triangulation window.
 
-    ![](media/image162.png)
+    ![](../media/image178.png)
 
 
 5.  The `Simultaneous Solve` window will open, along with a `Backup`
     pop-up window. Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image179.png)
 
 6.  In the `Simultaneous Solve` window, press `Start` to perform the
     bundle adjustment.
 
-    ![](media/image123.png)
+    ![](../media/image180.png)
 
 7.  Once the adjustment is completed, evaluate the errors in
     the adjustment.
@@ -1426,12 +1534,12 @@ correct files. The following steps detail the procedure.
     Press `Results` button in the Simultaneous Solve window to review
     error of individual point measurements.
 
-    ![](media/image163.png)
+    ![](../media/image181.png)
 
 8.  In the Vertical Adjustment procedure, all points are now Z-Control,
     so inspecting the top of the list will suffice.
 
-    ![](media/image164.png)
+    ![](../media/image182.png)
 
 
 9.  **If points have pixel errors greater than 2.0 pixels, SKIP TO: 18.4
@@ -1441,23 +1549,23 @@ correct files. The following steps detail the procedure.
     measurement error is < 2.0 pixels, then Press `Close` on the
     Multi-Sensor Triangulation Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image183.png)
 
 11. Press `Save` on the simultaneous solve window.
 
-    ![](media/image146.png)
+    ![](../media/image184.png)
 
 12. Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image185.png)
 
 13. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image186.png)
 
 14. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image130.png)
+    ![](../media/image187.png)
 
     Vertical Adjustment is now complete!
 
@@ -1486,28 +1594,28 @@ points.
     piece of paper) the Point ID’s of the points with > 2.0 pixel
     line and/or sample errors. Then close the Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image188.png)
 
 2.  Press `Close` on the Simultaneous Solve window. (Do not
     press `Save`.)
 
-    ![](media/image147.png)
+    ![](../media/image189.png)
 
 3.  Press `No` to Saving Files in the Done pop-up window.
 
-    ![](media/image142.png)
+    ![](../media/image190.png)
 
 4.  Press `Interactive Point Measurement` on the Automated
     Triangulation window.
 
-    ![](media/image166.png)
+    ![](../media/image191.png)
 
 5.  For each point recorded on your list:
 
     a.  Use the Scroll Bar to the right of the point list, and scroll to
         the point. Click on the point’s Point ID to select it.
 
-   	![](media/image167.png)
+     	![](../media/image192.png)
 
     b.  IPM will move the stereo display to the selected point. Look at
         the measurement in stereo. If the point is on a slope, the
@@ -1516,25 +1624,25 @@ points.
         2:** **double click in the Accuracy field for Z, delete the old
         value and type in the new value, then press the enter key.**
 
-    ![](media/image168.png)
+      ![](../media/image193.png)
 
 6.  When you are done updating Accuracy values, press `Save` then
     `Close` on the IPM window.
 
-    ![](media/image169.png)
+    ![](../media/image194.png)
 
 7.  Press `Solve` on the Automated Triangulation window.
 
-    ![](media/image170.png)
+    ![](../media/image195.png)
 
 8.  Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image123.png)
+    ![](../media/image196.png)
 
 9.  Press `Residuals` on the Simultaneous Solve window and make sure no
     individual point has an error greater than 2 pixels.
 
-    ![](media/image140.png)
+    ![](../media/image196.png)
 
 10. **If the solution continues to have points with larger than 2 pixel
     errors, the problem may be a bad measurement(s), so GO TO 18.5 Point
@@ -1546,57 +1654,57 @@ points.
     in computer memory. First press `Close` on the Multi-Sensor
     Triangulation Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image198.png)
 
 12. Press `Close` on the Simultaneous Solve window (Do Not
     Press `Save`.)
 
-    ![](media/image141.png)
+    ![](../media/image199.png)
 
 13. Press `No` to Saving Files in the Done pop-up window.
 
-    ![](media/image142.png)
+    ![](../media/image200.png)
 
 14. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image201.png)
 
 15. Re-enter MST: From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/image202.png)
 
 16. Press `Solve` on the Automatic Triangulation window. (The
     triangulation file, `<ProjectName>_Rel_VertCtrl` should
     load automatically.)
 
-    ![](media/image162.png)
+    ![](../media/image203.png)
 
 17. Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image204.png)
 
 18. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image145.png)
+    ![](../media/image205.png)
 
 
 19. If the Image (pixels) RMS is < \~0.6 pixels, Press `Save` on the
     Simultaneous Solve window.
 
-    ![](media/image146.png)
+    ![](../media/image206.png)
 
 20. Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image207.png)
 
 21. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image208.png)
 
 22. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image209.png)
 
     Vertical Adjustment is now complete!
 
@@ -1614,19 +1722,19 @@ points.
     down to select multiple points.) Then press `Re-measure Point(s)…`.
     The re-measure point window will now open with the points selected.
 
-    ![](media/image171.png)
+    ![](../media/image210.png)
 
 2.  Left-Click on the point to re-measure. The View 1 (stereo display)
     window will display the current point measurement.
 
-    ![](media/image172.png)
+    ![](../media/image211.png)
 
 3.  Un-check the Measured box for the Right image only, to
     remove parallax.
 
 	> NOTE: Relocating the point is not advised because there is now an elevation estimate associated with the point.
 
-	![](media/image173.png)
+	![](../media/image212.png)
 
 4.  Clear the parallax by moving the Right image only (i.e., put the dot
     on the ground).
@@ -1634,31 +1742,31 @@ points.
 
 5.  Press `Sample` to collect the point measurement.
 
-    ![](media/image174.png)
+    ![](../media/image213.png)
 
 6.  Press `Save` write the measurement to disk.
 
-    ![](media/image175.png)
+    ![](../media/image214.png)
 
 7.  Repeat re-measurement process for remaining points in the list. (Go
     back to step 2.)
 
 8.  After points in the list are re-measured press `Close`.
 
-    ![](media/image176.png)
+    ![](../media/image215.png)
 
 9.  Press `Close` on the Multi-Sensor Triangulation Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image216.png)
 
 10. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image177.png)
+    ![](../media/image217.png)
 
 11. Press `Residuals` on the Simultaneous Solve window and make sure no
     individual point has an error greater than 2 pixels.
 
-    ![](media/image140.png)
+    ![](../media/image218.png)
 
 12. If there are points with larger than 2 pixel errors, repeat the
     Point Re-Measurement Process starting from step 1.
@@ -1669,56 +1777,56 @@ points.
     in computer memory. First press `Close` on the Multi-Sensor
     Triangulation Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image219.png)
 
 14. Press `Close` on the Simultaneous Solve window (Do Not
     Press `Save`.)
 
-    ![](media/image141.png)
+    ![](../media/image220.png)
 
 15. Press `No` to Saving Files in the Done pop-up window.
 
-    ![](media/image142.png)
+    ![](../media/image221.png)
 
 16. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image222.png)
 
 17. Re-enter MST: From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/image223.png)
 
 18. Press `Solve` on the Automatic Triangulation window. (The
     triangulation file, `<ProjectName>_Rel_VertCtrl` should
     load automatically.)
 
-    ![](media/image162.png)
+    ![](../media/image224.png)
 
 19. Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image225.png)
 
 20. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image145.png)
+    ![](../media/image226.png)
 
 21. If the Image (pixels) RMS is < \~0.6 pixels, Press `Save` on the
     Simultaneous Solve window.
 
-    ![](media/image146.png)
+    ![](../media/image227.png)
 
 22. Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image228.png)
 
-21. Press `Close` on the Simultaneous Solve window.
+23. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image229.png)
 
-22. Select `File > Exit` on the Automatic Triangulation window.
+24. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png).
+    ![](../media/image230.png).
 
     Vertical Adjustment to MOLA is now complete!
 
@@ -1732,26 +1840,26 @@ adjustment.
 
 1. From the SOCET SET menu bar, select `File > `Load Images`.
 
-	![](media/image46.png)
+	![](../media/image231.png)
 
 2.  In the Image Loader window, select the Left and Right Image to
     display by clicking on the image id in the Left and Right panels.
     (Selected images will be highlighted.)
 
-	![](media/image47.png)
+	![](../media/image232.png)
 
 3.  Under `View Control Panel` settings: Ensure that `View = 1` and that
     `Load Point` is selected.
 
-	![](media/image48.png)
+	![](../media/image233.png)
 
 4.   Press `Load`.
 
-	![](media/image49.png)
+	![](../media/image234.png)
 
 5.  Press `Close`.
 
-	![](media/image50.png)
+	![](../media/image235.png)
 
 <a name="backupverticaladjustmentresults"></a>
 
@@ -1764,24 +1872,24 @@ images to MOLA.
 1.  From the SOCET SET menu bar, select `USGS Tools >
     Backup Orientation`.
 
-    ![](media/image81.png)
+    ![](../media/image236.png)
 
 2.  **Make sure the current project name is listed in the Project field.
     If not, press “Project” to select the current project, then
     press `OK`.** (Otherwise the backup will be made in, and for, the
     wrong project!)
 
-    ![](media/image82.png)
+    ![](../media/image237.png)
 
 3.  Replace `Backup_0` with `Relative_VerticalControl` in the
     `Local` folder name field. The backup folder will be
     named `<ProjectName>_Relative_VerticalControl`.
 
-    ![](media/image178.png)
+    ![](../media/image238.png)
 
 4.  Press `Backup`.
 
-    ![](media/image179.png)<a name="imagecontrolstage3:absoluteorientation"></a>
+    ![](../media/image239.png)<a name="imagecontrolstage3:absoluteorientation"></a>
 
 # 20\. Image Control Stage 3: Absolute Orientation
 <a name="overview"></a>
@@ -1829,26 +1937,26 @@ NOTE:
 1.  From the SOCET SET menu bar, select `Extraction > Feature >
     Feature Extraction`.
 
-    ![](media/image180.png)
+    ![](../media/image240.png)
 
 2.  From the Feature Extraction window select `File > Open FDB…`.
 
-    ![](media/image181.png)
+    ![](../media/image241.png)
 
 3.  Select `<ProjectName>_mola_tracks`, and press `OK`.
 
-    ![](media/image182.png)
+    ![](../media/image242.png)
 
 4.  Make sure Auto-Draw is on. Press the `Auto-Draw` icon until it
     appears in a depressed state.
 
-    ![](media/image183.png)
+    ![](../media/image243.png)
 
 5.  Using the Zoom In or Zoom out buttons on the TopoMouse, set the Zoom
     Level to 16:1 in order to have an overview of the relief of the
     tracks and the relief in the stereo model.
 
-    ![](media/image184.png)
+    ![](../media/image244.png)
 
 6.  Roam the stereo model to discern if horizontal movement of the
     stereo images would better align the stereo model to the altimetry
@@ -1856,7 +1964,7 @@ NOTE:
 
     > Note: The images loaded must be from the Vertical Alignment solution so that the tracks are closer to the stereo surface vertically.
 
-    ![](media/image185.png)
+    ![](../media/image245.png)
 
 7.  **If no trend in terrain shift can be identified, then the Image
     Control process is complete. Close the Feature Extraction window,
@@ -1882,13 +1990,13 @@ as follows:
     store the coordinates of the MOLA Track point to be used for
     XYZ control.)
 
-    ![](media/image186.png)
+    ![](../media/image246.png)
 
 4.  On the View1 (stereo display window), press the `Refresh Graphics`
     icon to remove the anchor point drawn by Coordinate Measurement.
     Wait for the MOLA Tracks to re-draw.
 
-    ![](media/image187.png)
+    ![](../media/image247.png)
 
 5.  In the Feature Extraction window, hold the Edit icon down to display
     a menu of available `Edit Tools`. Select the `Select` tool.
@@ -1897,24 +2005,24 @@ as follows:
     seen in a depressed state. The extraction cursor on the stereo
     display has also changed in color to white.
 
-    ![](media/image188.png)
+    ![](../media/image248.png)
 
 6.  Move the extraction cursor close to the MOLA Track point of interest
     (i.e., the one that is correlated with a feature in the
     stereo model.) Zoom to 1:1 and refine the placement of the
     extraction cursor if needed.
 
-    ![](media/image189.png)
+    ![](../media/image249.png)
 
 7.  Press the Left Mouse button on the TopoMouse to select the
     track point.
 
-    ![](media/image190.png)
+    ![](../media/image250.png)
 
     The extraction cursor will jump to the MOLA Track point, and the
     selected track point will be displayed as white.
 
-    ![](media/image191.png)
+    ![](../media/image251.png)
 
 8.  **DO NOT MOVE THE TOPOMOUSE**. (If you think you moved it, re-select
     the track point before proceeding.) On the Coordinate Measurement
@@ -1922,17 +2030,17 @@ as follows:
     latitude and elevation of the selected MOLA track point in the
     report section of the Coordinate Measurement window.
 
-    ![](media/image192.png)
+    ![](../media/image252.png)
 
 9.  On the Coordinate Measurement Tool window, select “Options” >
     “Move To Point”.
 
-    ![](media/image193.png)
+    ![](../media/image253.png)
 
     The `Move To Point` window will appear, populated with the
     coordinates of the MOLA Track point.
 
-    ![](media/image194.png)
+    ![](../media/image254.png)
 
 <a name="absoluteorientationsetup"></a>
 
@@ -1941,34 +2049,34 @@ as follows:
 1.  From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/image255.png)
 
 2.  Select `File > Save Triangulation File As…` in the Automated
     Triangulation window.
 
-    ![](media/image160.png)
+    ![](../media/image256.png)
 
 3.  In the pop-up window, enter `<ProjectName>_Abs_XYZ_Ctrl`, and
     press `OK`.
 
-    ![](media/image195.png)
+    ![](../media/image257.png)
 
 4.  Press `Setup` on the Automated Triangulation window. We will be
     setting up image parameters for an Absolute Orientation (where both
     images will be allowed to adjust.)
 
-    ![](media/image196.png)
+    ![](../media/image258.png)
 
 5.  In the Setup window, select the oblique image of the stereo pair,
     and press `Image Data…`.
 
-    ![](media/image197.png)
+    ![](../media/image259.png)
 
 6.  Insure the Adjustable Image Parameters are as shown, Press the radio
     button for `All Images`, and then press `OK`. (These adjustable
     parameters will be copied to the nadir-most image.)
 
-	![](media/image198.png)
+	![](../media/image260.png)
 
  	| Parameter | Accuracy |
  	|-----------|----------|
@@ -1987,34 +2095,34 @@ as follows:
 1.  Press `Interactive Point Measurement` on the Automated
     Triangulation window.
 
-    ![](media/image199.png)
+    ![](../media/image261.png)
 
 2.  Press `Settings` in the Interactive Point Measurement (IPM) window.
 
-    ![](media/image200.png)
+    ![](../media/image262.png)
 
 3.  In the Settings for IPM window, make sure the `Auto Img List` box is
     checked, then press `Close`.
 
-    ![](media/image106.png)
+    ![](../media/image263.png)
 
 4.  Right Click in the Point ID field, and Select `Add` in the
     pop-up window.
 
-    ![](media/image201.png)
+    ![](../media/image264.png)
 
 5.  IPM will automatically scroll to the bottom of the list to where the
     new point is added. Double left-click on the Point ID of the new
     point to enable editing the default id. Replace the current id
     (e.g., 16) with XYZ and press the enter key.
 
-    ![](media/image202.png)
+    ![](../media/image265.png)
 
 6.  For this new point, click on its Type field (i.e., the box that says
     Z Ctrl) to bring up the Point Type Options. Select `XYZ Ctrl` from
     the list of options.
 
-    ![](media/image203.png)
+    ![](../media/image266.png)
 
 7.  From the Move To Point window, Copy the Longitude, Latitude and
     Elevation coordinates, and Paste them into the Coordinates fields
@@ -2022,19 +2130,19 @@ as follows:
     (Alternatively, you can copy the captured coordinates listed in the
     Coordinate Measurement window.)
 
-    ![](media/image204.png)
+    ![](../media/image267.png)
 
 8.  Set the Accuracy values for the Longitude, Latitude and Z
     coordinates to 1 meter each. (We are going to hold to this
     coordinate tightly.)
 
-    ![](media/image205.png)
+    ![](../media/image268.png)
 
 9.  On the Move To Point window, press `Move To Point`. This will move
     the extraction cursor to the location of the selected MOLA
     Track point. (The selected track point will still be colored white.)
 
-    ![](media/image206.png)
+    ![](../media/image269.png)
 
 10. Place the extraction cursor on the feature in the stereo model you
     want to correlate with the selected track point. (Make sure the
@@ -2045,27 +2153,27 @@ as follows:
     to correlate with the track point (the center of the yellow
     extraction cursor).
 
-    ![](media/image207.png)
+    ![](../media/image270.png)
 
 11. In the IPM window, lock the Left image by checking the Lock box.
 
-    ![](media/image112.png)
+    ![](../media/image271.png)
 
 12. Refine the parallax removal (at ground level) by moving the Right
     image only. In other words, put the dot on the ground.
 
 13. Press `Sample` on the IPM window to collect the point measurement.
 
-    ![](media/image117.png)
+    ![](../media/image272.png)
 
 14. Press `Save` on the IPM window to write the measurement to disk.
     Then press `Close`.
 
-    ![](media/image208.png)
+    ![](../media/image273.png)
 
 15. Select `File > Exit` on the Automated Triangulation window.
 
-    ![](media/image209.png)
+    ![](../media/image274.png)
 
 <a name="iterativestepstofine-tunexyzcontrolpoint"></a>
 
@@ -2083,17 +2191,17 @@ stereo model to the MOLA tracks at a level that meets your needs.
     `D:\\DATA\\<ProjectName>\\<ProjectName_Original`, select all
     the files in the folder, and Copy them.
 
-    ![](media/image157.png)
+    ![](../media/image275.png)
 
 2.  Move up one folder so you are now in `D:\\DATA\\<ProjectName>`,
     and paste the files.
 
-    ![](media/image158.png)
+    ![](../media/image276.png)
 
 3.  In the pop-up window, check the box in the lower left corner to “do
     this for the next 3 conflicts”, then select `Copy and Replace`.
 
-    ![](media/image159.png)
+    ![](../media/image277.png)
 
 4.  Close the Windows Explorer window.
 
@@ -2104,20 +2212,20 @@ stereo model to the MOLA tracks at a level that meets your needs.
 1.  From the SOCET SET menu bar, select `Preparation > Multi-Sensor
     Triangulation`
 
-    ![](media/image90.png)
+    ![](../media/image278.png)
 
 2.  In the Automated Triangulation window, press `Solve`. (Note that
     `<ProjectName>_Abs_XYZ_Ctrl` was automatically loaded.)
 
-    ![](media/image210.png)
+    ![](../media/image279.png)
 
 3.  Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image280.png)
 
 4.  Press `Start` in the `Simultaneous Solve` window.
 
-    ![](media/image123.png)
+    ![](../media/image281.png)
 
 5.  If the Image Pixels RMS has not `blown up` (e.g., it is under 1
     pixel), press `Save` on the simultaneous solve window.
@@ -2133,15 +2241,15 @@ stereo model to the MOLA tracks at a level that meets your needs.
     Solve” window; select “No” for saving files, then go back into IPM
     to check the XYZ point.
 
-    ![](media/image146.png)
+    ![](../media/image282.png)
 
 6.  Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image283.png)
 
 7.  Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image284.png)
 
 <a name="\*\*re-loadimages"></a>
 
@@ -2152,26 +2260,26 @@ with the results of the horizontal adjustment.
 
 1.  From the SOCET SET menu bar, select `File > Load Images`.
 
-	![](media/image46.png)
+	![](../media/image285.png)
 
 2.  In the Image Loader window, select the Left and Right Image to
     display by clicking on the image id in the Left and Right panels.
     (Selected images will be highlighted.)
 
-	![](media/image47.png)
+	![](../media/image286.png)
 
 3. Under `View Control Panel` settings: Ensure that `View = 1` and that
     `Load Point` is selected.
 
-	![](media/image48.png)
+	![](../media/image287.png)
 
 4.  Press `Load`.
 
-	![](media/image49.png)
+	![](../media/image288.png)
 
 5.   Press `Close`.
 
-	![](media/image50.png)
+	![](../media/image289.png)
 
 <a name="\*\*evaluatehorizontalshiftofstereomodel"></a>
 
@@ -2194,15 +2302,15 @@ with the results of the horizontal adjustment.
     
       1.  Press `Close` on the `Move to Point` window.
 
-          ![](media/image211.png)
+          ![](../media/image290.png)
 
       2. Select `File > Exit` on the Coordinate Measurement window.
 
-        ![](media/image212.png)
+        ![](../media/image291.png)
 
       3. Select `File > Exit` on the Feature Extraction window.
 
-        ![](media/image213.png)
+        ![](../media/image292.png)
 
       4. **GO TO 19.7 Update Vertical (Z) Control.**
 
@@ -2213,20 +2321,20 @@ with the results of the horizontal adjustment.
 1.  Press `Interactive Point Measurement` on the Automated
     Triangulation window.
 
-    ![](media/image214.png)
+    ![](../media/image293.png)
 
 2.  Use the Scroll Bar to the right of the point list, and scroll to the
     bottom of the list. Click on the Point ID of the XYZ Control point
     to select it. (IPM will move the stereo display to the
     measured point.)
 
-    ![](media/image215.png)
+    ![](../media/image294.png)
 
 3.  Un-check the boxes in the `Measured` field for both images. (This
     will also unlock both images so that point can be measure at
     another location.)
 
-    ![](media/image216.png)
+    ![](../media/image295.png)
 
 4.  Place the extraction cursor on the new location/feature in the
     stereo model you want to correlate with the selected track point.
@@ -2234,23 +2342,23 @@ with the results of the horizontal adjustment.
 
 5.  In the IPM window, lock the Left image by checking its Lock box.
 
-    ![](media/image112.png)
+    ![](../media/image296.png)
 
 6.  Refine the parallax removal (at ground level) by moving Right
     image only. In other words, put the dot on the ground.
 
 7.  Press `Sample` on the IPM window to collect the point measurement.
 
-    ![](media/image117.png)
+    ![](../media/image297.png)
 
 8.  Press `Save` on the IPM window to write the measurement to disk.
     Then press `Close`.
 
-    ![](media/image208.png)
+    ![](../media/image298.png)
 
 9.  Select `File > Exit` on the Automated Triangulation window.
 
-    ![](media/image209.png)
+    ![](../media/image299.png)
 
 10. **GO TO 19.6.1 \*\*Restore Original (A-Priori) Support Files,
     and reiterate.**
@@ -2262,7 +2370,7 @@ with the results of the horizontal adjustment.
 1.  Close the Move To Point window (but keep the Coordinate Measurement
     tool running.)
 
-    ![](media/image217.png)
+    ![](../media/image300.png)
 
 2.  Roam the stereo model and visually correlate a distinguishable trend
     in one of the MOLA tracks (e.g., the tracks going over mound), with
@@ -2276,7 +2384,7 @@ with the results of the horizontal adjustment.
     give control of the extraction cursor back to the Feature
     Extraction Tool.
 
-    ![](media/image218.png)
+    ![](../media/image301.png)
 
     Note: Interactive Point Measurement (IPM) takes automatic control of
     the extraction cursor and IPM cannot be running when we use the
@@ -2289,17 +2397,17 @@ with the results of the horizontal adjustment.
     Zoom to 1:1 and refine the placement of the extraction cursor
     if needed.
 
-    ![](media/image189.png)
+    ![](../media/image302.png)
 
 6.  Press the Left Mouse button on the TopoMouse to select the
     track point.
 
-    ![](media/image190.png)
+    ![](../media/image303.png)
 
     The extraction cursor will jump to the MOLA Track point, and the
     selected track point will be displayed as white.
 
-    ![](media/image191.png)
+    ![](../media/image304.png)
 
 7.  **DO NOT MOVE THE TOPOMOUSE**. (If you think you moved it, re-select
     the track point before proceeding.) On the Coordinate Measurement
@@ -2307,29 +2415,29 @@ with the results of the horizontal adjustment.
     latitude and elevation of the selected MOLA track point in the
     report section of the Coordinate Measurement window.
 
-    ![](media/image192.png)
+    ![](../media/image305.png)
 
 8.  On the Coordinate Measurement Tool window, select `Options >
     Move To Point`.
 
-    ![](media/image193.png)
+    ![](../media/image306.png)
 
     The Move To Point window will appear, populated with the coordinates
     of the MOLA Track point.
 
-    ![](media/image194.png)
+    ![](../media/image307.png)
 
 9.  Press `Interactive Point Measurement` on the Automated
     Triangulation window.
 
-    ![](media/image214.png)
+    ![](../media/image308.png)
 
 10. Use the Scroll Bar to the right of the point list, and scroll to the
     bottom of the list. Click on the Point ID of the XYZ Control point
     to select it. (IPM will move the stereo display to the
     measured point.)
 
-    ![](media/image215.png)
+    ![](../media/image309.png)
 
 11. From the Move To Point window, copy the Longitude, Latitude and
     Elevation coordinates, and Paste them into the Coordinates fields
@@ -2337,19 +2445,19 @@ with the results of the horizontal adjustment.
     (Alternatively, you can copy the captured coordinates listed in the
     Coordinate Measurement window.)
 
-    ![](media/image219.png)
+    ![](../media/image310.png)
 
 12. Un-check the boxes in the `Measured` field for both images. (This
     will also unlock both images so that point can be measure at
     another location.)
 
-    ![](media/image216.png)
+    ![](../media/image311.png)
 
 13. On the Move To Point window, press `Move To Point`. This will move
     the extraction cursor to the location of the selected MOLA
     Track point. (The selected track point will still be colored white.)
 
-    ![](media/image206.png)
+    ![](../media/image312.png)
 
 14. Place the extraction cursor on the feature in the stereo model you
     want to correlate with the selected track point. (Make sure the
@@ -2357,23 +2465,23 @@ with the results of the horizontal adjustment.
 
 15. In the IPM window, lock the Left image by checking its Lock box.
 
-    ![](media/image112.png)
+    ![](../media/image313.png)
 
 16. Refine the parallax removal (at ground level) by moving Right
     image only. In other words, put the dot on the ground.
 
 17. Press `Sample` on the IPM window to collect the point measurement.
 
-    ![](media/image117.png)
+    ![](../media/image314.png)
 
 18. Press `Save` on the IPM window to write the measurement to disk.
     Then press “Close”.
 
-    ![](media/image208.png)
+    ![](../media/image315.png)
 
 19. Select `File > Exit` on the Automated Triangulation window.
 
-    ![](media/image209.png)
+    ![](../media/image316.png)
 
 
 20. **GO TO 19.6.1 \*\*Restore Original (A-Priori) Support Files,
@@ -2389,22 +2497,22 @@ the elevation estimates of the Z Control points.
 1.  From the SOCET SET menu bar, select `USGS Tools > Add
     Vertical Control`.
 
-    ![](media/image150.png)
+    ![](../media/image317.png)
 
 2.  If the project file listed in the Project File field is correct,
     check the box next to the Project File field to confirm it.
     Otherwise, press the `Project File…` button to bring up the list of
     project files, and select `<ProjectName>.prj` from the list.
 
-    ![](media/image151.png)
+    ![](../media/image318.png)
 
 3.  Press `ATF File…`. (We must select the current ATF file.)
 
-	![](media/image220.png)
+	![](../media/image319.png)
 
 4.  In the Open window, select `<ProjectName>_Abs_XYZ_Ctrl`, and then press `Open`.
 
-	![](media/image221.png)
+	![](../media/image320.png)
 
 5.  The input Grid File should be `<ProjectName>_mola.asc` located
     in the `MOLA_DEM` folder. Either confirm the “Grid File” listed is
@@ -2412,7 +2520,7 @@ the elevation estimates of the Z Control points.
     button to
     select `D:\\DATA\\<ProjectName>\\MOLA_DEM\\<ProjectName>_mola.asc`.
 
-	![](media/image222.png)
+	![](../media/image321.png)
 
 6.  The input Track File should be `<ProjectName>.tab` located in
     the `MOLA_TRACKS` folder. Either confirm the `Track File` listed is
@@ -2420,16 +2528,16 @@ the elevation estimates of the Z Control points.
     to
     select `D:\\DATA\\<ProjectName>\\MOLA_TRACKS\\<ProjectName>.tab`.
 
-    ![](media/image223.png)
+    ![](../media/image322.png)
 
 7.  Press `Execute`. (If the Execute button is not activated please
     check the confirmation checkboxes.)
 
-    ![](media/image224.png)
+    ![](../media/image323.png)
 
 8.  Close the GUI via the close icon.
 
-    ![](media/image225.png)
+    ![](../media/image324.png)
 
 <a name="restoreoriginala-priorisupportfiles-1"></a>
 
@@ -2440,17 +2548,17 @@ the elevation estimates of the Z Control points.
     `D:\\DATA\\<ProjectName>\\<ProjectName_Original`, select all
     the files in the folder, and Copy them.
 
-    ![](media/image157.png)
+    ![](../media/image325.png)
 
 2.  Move up one folder so you are now in `D:\\DATA\\<ProjectName>`,
     and paste the files.
 
-    ![](media/image158.png)
+    ![](../media/image326.png)
 
 3.  In the pop-up window, check the box in the lower left corner to “do
     this for the next 3 conflicts”, then select `Copy and Replace`.
 
-    ![](media/image159.png)
+    ![](../media/image327.png)
 
 4.  Close the Windows Explorer window.
 
@@ -2462,19 +2570,19 @@ the elevation estimates of the Z Control points.
 1.  From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/image328.png)
 
 2.  In the Automated Triangulation window, press `Solve`.
 
-    ![](media/image210.png)
+    ![](../media/image329.png)
 
 3.  Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image330.png)
 
 4.  Press `Start` in the `Simultaneous Solve` window.
 
-    ![](media/image123.png)
+    ![](../media/image331.png)
 
 5.  Once the adjustment is completed, evaluate the errors in
     the adjustment.
@@ -2486,7 +2594,7 @@ the elevation estimates of the Z Control points.
     Press `Results` button in the Simultaneous Solve window to review
     error of individual point measurements
 
-    ![](media/image226.png)
+    ![](../media/image332.png)
 
 6.  Points in the Residuals window are grouped by Type, and
     automatically sorted from highest to lowest residual within each
@@ -2495,9 +2603,9 @@ the elevation estimates of the Z Control points.
     mix of Z-Control and XYZ-Control points, so scroll through the list
     to each section looking for unacceptable point measurement errors.
 
-    ![](media/image164.png)
+    ![](../media/image333.png)
 
-    ![](media/image227.png)
+    ![](../media/image334.png)
 
 7.  **If points have pixel errors greater than 2.0 pixels, GO TO: 19.10
     Point Weights Refinement. Otherwise, continue to next step.**
@@ -2506,23 +2614,23 @@ the elevation estimates of the Z Control points.
     measurement error is < 2.0 pixels, then Press `Close` on the
     Multi-Sensor Triangulation Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image335.png)
 
 9.  Press `Save` on the Simultaneous Solve window.
 
-    ![](media/image146.png)
+    ![](../media/image336.png)
 
 10. Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image337.png)
 
 11. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image338.png)
 
 12. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image130.png)
+    ![](../media/image339.png)
 
     Absolute Orientation is now complete!
 
@@ -2547,28 +2655,28 @@ another bundle adjustment (Solve), then we will re-measure points.
     piece of paper) the Point ID’s of the points with > 2.0
     line/sample errors. Then close the Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image340.png)
 
 2.  Press `Close` on the Simultaneous Solve window. (Do not
     press `Save`.)
 
-    ![](media/image147.png)
+    ![](../media/image341.png)
 
 3.  Press `No` to Saving Files in the Done pop-up window.
 
-    ![](media/image142.png)
+    ![](../media/image342.png)
 
 4.  Press `Interactive Point Measurement` on the Automated
     Triangulation window.
 
-    ![](media/image214.png)
+    ![](../media/image343.png)
 
 5.  For each point recorded on your list:
 
     a.  Use the Scroll Bar to the right of the point list, and scroll to
         the point. Click on the point’s Point ID to select it.
 
-       ![](media/image167.png)
+       ![](../media/image344.png)
 
     b.  IPM will move the stereo display to the point. Look at the
         measurement in stereo. If the point is on a slope, the
@@ -2577,25 +2685,25 @@ another bundle adjustment (Solve), then we will re-measure points.
         of 2: double click in the Accuracy field for Z, delete the old
         value and type in the new value, then press the enter key.**
 
-       ![](media/image168.png)
+       ![](../media/image345.png)
 
 6.  When you are done updating Accuracy values, press `Save` then
     `Close` on the IPM window.
 
-    ![](media/image169.png)
+    ![](../media/image346.png)
 
 7.  Press `Solve` on the Automated Triangulation window.
 
-    ![](media/image228.png)
+    ![](../media/image347.png)
 
 8.  Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image123.png)
+    ![](../media/image348.png)
 
 9.  Press `Residuals` on the Simultaneous Solve window and make sure no
     individual point has an error greater than 2 pixels.
 
-    ![](media/image140.png)
+    ![](../media/image349.png)
 
 10. **If the solution continues to have points with larger than 2 pixel
     errors, the problem may be a bad measurement(s), so GO TO 19.11
@@ -2607,54 +2715,54 @@ another bundle adjustment (Solve), then we will re-measure points.
     in computer memory. First press `Close` on the Multi-Sensor
     Triangulation Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image350.png)
 
 12. Press `Close` on the Simultaneous Solve window. (Do Not
     Press `Save`.)
 
-    ![](media/image141.png)
+    ![](../media/image351.png)
 
 13. Press `No` to Saving Files in the Done pop-up window.
 
-    ![](media/image142.png)
+    ![](../media/image352.png)
 
 14. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image353.png)
 
 15. Re-enter MST: From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/imag354.png)
 
 16. Press `Solve` on the Automatic Triangulation window.
 
-    ![](media/image229.png)
+    ![](../media/image355.png)
 
 17. Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image356.png)
 
 18. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image145.png)
+    ![](../media/image357.png)
 
 19. If the Image (pixels) RMS is < \~0.6 pixels, Press `Save` on the
     Simultaneous Solve window.
 
-    ![](media/image146.png)
+    ![](../media/image358.png)
 
 20. Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image359.png)
 
 21. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image360.png)
 
 22. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image361.png)
 
     Absolute Orientation is now complete!
 
@@ -2672,50 +2780,50 @@ another bundle adjustment (Solve), then we will re-measure points.
     down to select multiple points.) Then press `Re-measure Point(s)…`.
     The re-measure point window will now open with the points selected.
 
-    ![](media/image171.png)
+    ![](../media/image362.png)
 
 2.  Left-Click on the point to re-measure. The View 1 (stereo display)
     window will display the current point measurement.
 
-    ![](media/image172.png)
+    ![](../media/image363.png)
 
 3.  Un-check the Measured box for the Right image only, to
     remove parallax.
 
 	> NOTE: Relocating the point is not advised because an elevation estimate is associated with the point.
 
-	![](media/image173.png)
+	![](../media/image364.png)
 
 4.  Clear the parallax by moving the Right image only (i.e., put the dot
     on the ground).
 
 5.  Press `Sample` to collect the point measurement.
 
-    ![](media/image174.png)
+    ![](../media/image365.png)
 
 6.  Press `Save` to write the measurement to disk.
 
-    ![](media/image175.png)
+    ![](../media/image366.png)
 
 7.  Repeat re-measurement process for remaining points in the list. (Go
     back to step 2.)
 
 8.  Press `Close` after all points in the list are re-measured.
 
-    ![](media/image176.png)
+    ![](../media/image367.png)
 
 9.  Press `Close` on the Multi-Sensor Triangulation Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image368.png)
 
 10. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image177.png)
+    ![](../media/image369.png)
 
 11. Press `Residuals` on the Simultaneous Solve window and make sure no
     individual point has an error greater than 2 pixels.
 
-    ![](media/image140.png)
+    ![](../media/image370.png)
 
 12. If there are points with larger than 2 pixel errors, repeat the
     19.11 Point Re-Measurement Process from step 1.
@@ -2726,54 +2834,54 @@ another bundle adjustment (Solve), then we will re-measure points.
     in computer memory. First press `Close` on the Multi-Sensor
     Triangulation Residuals window.
 
-    ![](media/image165.png)
+    ![](../media/image371.png)
 
 14. Press `Close` on the Simultaneous Solve window. (Do not
     press `Save`.)
 
-    ![](media/image141.png)
+    ![](../media/image372.png)
 
 15. Press `No` to Saving Files in the Done pop-up window.
 
-    ![](media/image142.png)
+    ![](../media/image373.png)
 
 16. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image374.png)
 
 17. Re-enter MST: From the SOCET SET menu bar, select `Preparation >
     Multi-Sensor Triangulation`.
 
-    ![](media/image90.png)
+    ![](../media/image375.png)
 
 18. Press `Solve` on the Automatic Triangulation window.
 
-    ![](media/image162.png)
+    ![](../media/image376.png)
 
 19. Press `Yes` on the pop-up to overwrite back up files.
 
-    ![](media/image122.png)
+    ![](../media/image377.png)
 
 20. Press `Start` on the Simultaneous Solve window.
 
-    ![](media/image145.png)
+    ![](../media/image378.png)
 
 21. If the Image (pixels) RMS is < \~0.6 pixels, Press `Save` on the
     Simultaneous Solve window.
 
-    ![](media/image146.png)
+    ![](../media/image379.png)
 
 22. Press `Yes` on the Done pop-up window.
 
-    ![](media/image128.png)
+    ![](../media/image380.png)
 
 23. Press `Close` on the Simultaneous Solve window.
 
-    ![](media/image147.png)
+    ![](../media/image381.png)
 
 24. Select `File > Exit` on the Automatic Triangulation window.
 
-    ![](media/image143.png)
+    ![](../media/image382.png)
 
     Absolute Orientation is now complete!
 
@@ -2785,26 +2893,26 @@ After the Absolute Orientation is complete, it is necessary to re-Load the image
 
 1.  From the SOCET SET menu bar, select `File > Load Images`.
 
-	![](media/image46.png)
+	![](../media/image383.png)
 
 2.  In the Image Loader window, select the Left and Right Image to
     display by clicking on the image id in the Left and Right panels.
     (Selected images will be highlighted.)
 
-	![](media/image47.png)
+	![](../media/image384.png)
 
 3.  Under `View Control Panel` settings: Ensure that `View = 1` and that
     `Load Point` is selected.
 
-	![](media/image48.png)
+	![](../media/image385.png)
 
 4.  Press `Load`.
 
-	![](media/image49.png)
+	![](../media/image386.png)
 
 5.  Press `Close`.
 
-	![](media/image50.png)
+	![](../media/image387.png)
 
 <a name="backupabsoluteorientationresults"></a>
 
@@ -2813,24 +2921,24 @@ After the Absolute Orientation is complete, it is necessary to re-Load the image
 1.  From the SOCET SET menu bar, select `USGS Tools >
     Backup Orientation`.
 
-    ![](media/image81.png)
+    ![](../media/image388.png)
 
 2.  **Make sure the current project name is listed in the Project field.
     If not, press “Project” to select the current project, then
     press “OK”.** (Otherwise the backup will be made in, and for, the
     wrong project!)
 
-    ![](media/image82.png)
+    ![](../media/image389.png)
 
 3.  Replace `Backup_0` with `Absolute_XYZ_Control` in the Local
     folder name field. The backup folder will be
     named `<ProjectName>_Absolute_XYZ_Control`.
 
-    ![](media/image230.png)
+    ![](../media/image390.png)
 
 4.  Press `Backup`.
 
-    ![](media/image231.png)<a name="epipolarpair-wiserectifycontrolledimages"></a>
+    ![](../media/image391.png)<a name="epipolarpair-wiserectifycontrolledimages"></a>
 
 # 21\. Epipolar (Pair-Wise) Rectify Controlled Images
 
@@ -2857,26 +2965,26 @@ controlled solution of the images.
 
 1.  From the SOCET SET menu bar, select `File > Load Images`
 
-	![](media/image46.png)
+	![](media/image392.png)
 
 1.  In the Image Loader window, select the Left and Right Image to
     display by clicking on the image id in the Left and Right panels.
     (Selected images will be highlighted.)
 
-	 ![](media/image47.png)
+	 ![](media/image393.png)
 
 3.  Under `View Control Panel` settings: Ensure that `View = 1` and that
     `Load Point` is selected.
 
-	![](media/image48.png)
+	![](media/image394.png)
 
 4.  Press `Load`.
 
-	![](media/image49.png)
+	![](media/image395.png)
 
 5.  Press `Close`.
 
-	![](media/image50.png)
+	![](media/image396.png)
 
 <a name="generateepipolarrectifiedimages"></a>
 
@@ -2885,7 +2993,7 @@ controlled solution of the images.
 1.   From the SOCET SET menu bar, select `Preparation >
     Resample > Rectification > Pair-Wise`.
 
-    ![](media/image232.png)
+    ![](media/image397.png)
 
 2.  In the Pairwise Rectification window, verify the Output Image
     section is correct. Then press `Start`.
@@ -2895,12 +3003,12 @@ controlled solution of the images.
     The output image names are based are the left and Right images
     loaded, and will have `_l` and `_r` appended.
 
-    ![](media/image233.png)
+    ![](media/image398.png)
 
 3.  Upon completion, Select `File > Exit` in the Pairwise
     Rectification window
 
-    ![](media/image234.png)
+    ![](media/image399.png)
 <a name="generatedtm"></a>
 
 # 22\. Generate DTM
@@ -2918,25 +3026,25 @@ In stereo pairs of flat terrain, seeding with MOLA is not necessary.
 
 1.  From the SOCET SET menu bar, select `File > Load Images`.
 
-	![](media/image46.png)
+	![](media/image400.png)
 
 2.  In the Image Loader window, select `<image1>_l` for the Left
     image, and `<image1>_r` for the Right Image.
 
-	![](media/image235.png)
+	![](media/image401.png)
 
 3.  Under `View Control Panel` settings: Ensure that `View = 1` and that
     `Load Point` is selected.
 
-	![](media/image48.png)
+	![](media/image402.png)
 
 4.  Press `Load`.
 
-	![](media/image49.png)
+	![](media/image403.png)
 
 5.  Press `Close`.
 
-	![](media/image50.png)
+	![](media/image404.png)
 
 <a name="nextgenerationautomaticextractionngate"></a>
 
@@ -2945,7 +3053,7 @@ In stereo pairs of flat terrain, seeding with MOLA is not necessary.
 From the SOCET SET menu bar, select `Extraction > Terrain >
 Next Generation Automatic Extraction`.
 
-	![](media/image236.png)
+![](media/image405.png)
 
 <a name="createanewdtm"></a>
 
@@ -2954,16 +3062,16 @@ Next Generation Automatic Extraction`.
 1.  In the NGATE window, select `File > Create DTM`. (This will
     bring up the Create DTM window.)
 
-    ![](media/image237.png)
+    ![](media/image406.png)
 
 2.  In the Create DTM window, press the box next to the DTM field.
 
-    ![](media/image238.png)
+    ![](media/image407.png)
 
 3.  In the Select a DTM window, hand enter the name of the DTM to be
     created as `<ProjectName>_NGATE_1m`. Then press `OK`.
 
-    ![](media/image239.png)
+    ![](media/image408.png)
 
 <a name="imagestab"></a>
 
@@ -2972,36 +3080,36 @@ Next Generation Automatic Extraction`.
 
 1.  In the Create DTM window: Stay in the Images Tab.
 
-    ![](media/image240.png)
+    ![](media/image409.png)
 
 2.  Under Edit Images, select the epipolar rectified images in the
     `Available` list and move them to `Selected` list via the
     arrow button. (The epipolar rectified images have `_l` and `_r`
     appended to the image name.)
 
-    ![](media/image241.png)
+    ![](media/image410.png)
 
-<a name="<spanid="_toc358820574"class="anchor"><spanid="_toc358820883"class="anchor"><spanid="_toc424724028"class="anchor"></span></span></span>dtmpropertiestab"></a>
+<a name="dtmpropertiestab"></a>
 
-### 22.2.3\. <span id="_Toc358820574" class="anchor"><span id="_Toc358820883" class="anchor"><span id="_Toc424724028" class="anchor"></span></span></span>DTM Properties Tab
+### 22.2.3\. DTM Properties Tab
 
 1.  In the Create DTM window: Press the `DTM Properties` tab.
 
-    ![](media/image242.png)
+    ![](media/image411.png)
 
 2.  Set the X Spacing and Y Spacing to 1.0: Double click in the spacing
     fields, enter 1.0, and press the enter key.
 
-    ![](media/image243.png)
+    ![](media/image412.png)
 
 3.  Press `Draw Polygon` to define the DTM Boundary.
 
-    ![](media/image244.png)
+    ![](media/image413.png)
 
 4.  A Draw polygon window will pop-up on the stereo monitor. Move the
     window over to the console monitor.
 
-    ![](media/image245.png)
+    ![](media/image414.png)
 
 5.  Draw the polygon as follows:
 
@@ -3013,7 +3121,7 @@ Next Generation Automatic Extraction`.
       > Note: the first point of the polygon will display ONLY after a
         second point is measured.
 
-      ![](media/image246.png)
+      ![](media/image415.png)
 
     b.  Make sure each DTM Boundary point is on the ground.
 
@@ -3043,18 +3151,18 @@ Next Generation Automatic Extraction`.
 
 1.  Press the `NGATE Properties` tab.
 
-    ![](media/image247.png)
+    ![](media/image416.png)
 
 2.  Press `Strategies…` to bring up the list of available
     NGATE strategies.
 
-    ![](media/image248.png)
+    ![](media/image417.png)
 
 3.  In the NGATE Strategies window, select `ngate_HIRISE.strategy` in the
     `Available` list and move it to `Selected` list via the
     arrow button. Then press `Close`.
 
-    ![](media/image249.png)
+    ![](media/image418.png)
 
 <a name="seeddtmtab"></a>
 
@@ -3062,27 +3170,27 @@ Next Generation Automatic Extraction`.
 
 1.  Press the `Seed DTM` tab.
 
-    ![](media/image250.png)
+    ![](media/image419.png)
 
 2.  Select `<ProjectName>_mola.dth` in the `Available` list and
     move it to “Selected” list via the arrow button.
 
-    ![](media/image251.png)
+    ![](media/image420.png)
 
 3.  An error message will pop-up to change the `AUTOMATIC_RSET` value.
     Press `OK`.
 
-    ![](media/image252.png)
+    ![](media/image421.png)
 
 4.  Left-Click on the down arrow next to the Automatic option to display
     a drop-down box of options and select `RSET64`.
 
-    ![](media/image253.png)
+    ![](media/image422.png)
 
 5.  Finally, press `Save` to write an initialized DTM to disk. The
     Create DTM window will automatically close.
 
-    ![](media/image254.png)
+    ![](media/image423.png)
 
 <a name="runngate"></a>
 
@@ -3095,11 +3203,11 @@ Next Generation Automatic Extraction`.
 
 1.  Press `Start` on the NGATE window.
 
-    ![](media/image255.png)
+    ![](media/image424.png)
 
 2.  Upon completion of NGATE, select `File > Exit`.
 
-    ![](media/image256.png)
+    ![](media/image425.png)
 
 <a name="convertngatedtmtoaateformat"></a>
 
@@ -3113,33 +3221,33 @@ Next Generation Automatic Extraction`.
 1.  From the SOCET SET menu bar, select `Extraction > Terrain >
     Interactive Edit`.
 
-    ![](media/image62.png)
+    ![](media/image426.png)
 
 2.  Open the newly created NGATE DTM:
 
     a.  Press the `Open DTM` icon in the ITE window to bring up the
         selection window.
 
-       ![](media/image257.png)
+       ![](media/image427.png)
 
     b.  Select `<ProjectName_NGATE_1m` from the DTM list. Then
         press `OK`.
 
-       ![](media/image258.png)
+       ![](media/image428.png)
 
 3.  On the ITE window, Select File > Save DTM As…`.
 
-    ![](media/image259.png)
+    ![](media/image429.png)
 
 4.  In the selection window, hand enter the name of the output DTM
     as `<ProjectName>_AATE_onepassAfterNGATE_1m`. Then
     press `OK`.
 
-    ![](media/image260.png)
+    ![](media/image430.png)
 
 5.  On the ITE window, select `File > Exit`.
 
-    ![](media/image261.png)
+    ![](media/image431.png)
 
 <a name="updateaateheaderfile"></a>
 
@@ -3155,7 +3263,7 @@ data folder/directory.)
     `<ProjectName>_AATE_onepassAfterNGATE_1m.dth` and select a
     text editor. At USGS, use SciTE editor.
 
-    ![](media/image262.png)
+    ![](media/image432.png)
 
 3.  Make the following Edits:
 
@@ -3167,15 +3275,15 @@ data folder/directory.)
 
     d.  Set `MATCH_OPTION` to `DOUBLE_MATCH`.
 
-	![](media/image263.png)
+	![](media/image433.png)
 
 4.  Select `File > Save`.
 
-    ![](media/image264.png)
+    ![](media/image434.png)
 
 5.  Select `File > Exit`.
 
-    ![](media/image265.png)
+    ![](media/image435.png)
 
 6.  Close the Windows/File Explorer window.
 
@@ -3192,29 +3300,29 @@ Replace `adapt.strat` with `adapt.strat.onepassAfterNGATE.strat` in the
 
 3.  Right-Click on `adapt.strat` and select `Delete`.
 
-    ![](media/image266.png)
+    ![](media/image436.png)
 
 4.  Right-Click on `adapt.strat.onepassAfterNGATE.strat` and
     select `Copy`.
 
-    ![](media/image267.png)
+    ![](media/image437.png)
 
 5.  Right-Click within the folder and select `Paste`.
 
-    ![](media/image268.png)
+    ![](media/image438.png)
 
 6.  Right-Click on `adapt.strat` – Copy.onepassAfterNGATE and
     select `Rename`.
 
-    ![](media/image269.png)
+    ![](media/image439.png)
 
 7.  Rename the file `adapt.strat`.
 
-    ![](media/image270.png)
+    ![](media/image440.png)
 
 8.  Confirm change in extension (press `Yes`).
 
-    ![](media/image271.png)
+    ![](media/image441.png)
 
 9.  Close Windows/File Explorer window.
 
@@ -3225,7 +3333,7 @@ Replace `adapt.strat` with `adapt.strat.onepassAfterNGATE.strat` in the
 From the SOCET SET menu bar, select `Extraction > Terrain >
 Automatic Extraction`.
 
-![](media/image272.png)
+![](media/image442.png)
 
 <a name="loadngatedtmforaateprocess"></a>
 
@@ -3233,12 +3341,12 @@ Automatic Extraction`.
 
 1.  From the AATE window, select `File > Open DTM…`.
 
-    ![](media/image273.png)
+    ![](media/image443.png)
 
 2.  Select `<ProjectName>_AATE_onepassAfterNGATE_1m` in the
     selection window. Then press `OK`.
 
-    ![](media/image274.png)
+    ![](media/image444.png)
 
 <a name="runaate"></a>
 
@@ -3253,16 +3361,602 @@ using the “onepassAfterNGATE” strategy. **For Guest Facility
 
 1.  Press `Start` on the AATE window.
 
-    ![](media/image275.png)
+    ![](media/image445.png)
 
 2.  Upon completion of AATE, select `File > Exit`.
 
-    ![](media/image276.png)<a name="editdtm"></a>
+    ![](media/image446.png)<a name="editdtm"></a>
 
-#23\. Edit DTM<a name="generateorthorectifiedimages"></a>
+#23\. Edit DTM
 
-# 24\. Generate Orthorectified Images<a name="exportdtmsandorthoimages"></a>
+Use Interactive Terrain Edit (ITE) to display and edit DTMs. ITE
+provides post (point), geomorphic (line), and area editing tools. The Post Editor allows post-by-post review and edit. It is used for detailed editing of small areas. The Area Editor changes all posts within an area delineated by a polygon. It is used for smoothing, plane fill, interpolation, etc. The Geomorphic editor forces a DTM to conform to breaklines such as ridges and drains, that you draw.
 
-#25\. Export DTMs and Orthoimages<a name="conversionofisis3cubetoarccompatibleformats"></a>
+The scope of this section is not to show how to use all the tools, but to suggest a few that we find most useful. What follows is our training guide for ITE. It is self-contained and steps you through loading a project, loading images, stereo display options needed for editing, setting graphical display and cursor preferences, ITE options and tips, and a FAQ section.
+
+<a name="loadingaproject"></a>
+
+## 23.1\. Loading a Project
+
+* Start SOCET SET.
+* Open a current project: `SOCET SET > File > Load Project`
+* Select the project from the window
+	
+	![](media/image447.png)
+
+* Open the Image Loader Window: SOCET SET > “File” > “Load Images”
+
+	![](media/image448.png)
+
+The following window will appear. Select the Left and Right Images to display. Make sure that `Load Point` is selected at the bottom of the window, under `View Control Panel` settings. Use this interface to load the epipolar rectified Left and Right images into View 1.
+
+![](media/image449.png)
+
+<a name="setthestereodisplayplanarmonitorsettings"></a>
+
+## 23.2\. Set the stereo display, planar monitor settings
+
+Below is an example of the settings typically used for View 1 during an editing session. (These are on the View 1 window.) The standard settings for the planar monitor, stereo display are highlighted with an arrow.
+
+<a name="startinteractiveterraineditite"></a>
+
+## 23.3\. Start Interactive Terrain Edit (ITE)
+
+* Open Interactive Terrain Edit (ITE): `SOCET SET > Extraction >
+Terrain > Interactive Edit`
+
+	![](media/image450.png)
+
+* The following window will open.
+
+	![](media/image451.png)
+
+* Open or load the DTM with `File > Open`, or press the `open file`
+icon
+
+
+<a name="settinggraphicaldisplayoptions"></a>
+
+## 23.4\. Setting graphical display options
+
+Open the Graphic Display Preference window for ITE: `Select ITE > Options > Preferences` (see Method 1). A faster, alternate method
+to open the Graphic Display Preference window is by clicking on the icon button toolbar along the top of the ITE Window.
+
+<a name="method1:"></a>
+
+### 23.4.1\. Method 1:
+
+![](media/image454.png)
+
+Press the `Setup DTM Graphics` Icon button (see Method 2)
+
+<a name="method2:"></a>
+
+### 23.4.2\. Method 2:
+
+Shown below is the ITE Window toolbar.
+
+Select the Icon shown below from the toolbar. This has the same effect as clicking on `ITE > Options > Preferences`
+
+![](media/image455.png)
+
+Shown below is the ITE Graphic Preferences window: The settings shown in this example are typical settings used for HiRISE DTM editing.
+
+![](media/image456.png)
+
+After setting your DTM graphic preferences, press the icon indicated
+below to draw the graphics in View 1
+
+![](media/image457.png)
+
+<a name="settingcursorpreferences"></a>
+
+## 23.5\. Setting cursor preferences
+
+To assist in setting editing preferences, open the Cursor preference
+window. Select `SOCET > Preferences > Cursor/Graticule Editor`.
+Use this to save or load a cursor editor style. While editing a DTM
+using ITE, the cursor style keeps resetting to the default cursor style which may not be an individual user’s preferred cursor style. After setting the cursor editor style options, use File > Save Cursor to save your own style, and use File > Load to open a previously save cursor editor style.
+
+![](media/image458.png)
+
+Below is an example of a desktop, with SOCET SET/Interactive Terrain
+Edit initiated, and other options and preferences discussed above
+available.
+
+![](media/image459.png)
+
+<a name="socetsetinteractiveterrainediting"></a>
+
+##23.6\. SOCET SET Interactive Terrain Editing
+
+***Post Editing*** – Use this editing function when you want to adjust the elevation of the individual posts. Beware – this is a time-consuming editing choice, but it allows for high accuracy in setting individual post elevation.
+
+Press the icon indicated below from the ITE Toolbar
+
+![](media/image460.png)
+
+The following window will open
+
+![](media/image461.png) For this editor, change the graphic display Mode  (under the Preferences window) to Dots, Icons, or Editable Contours & Dots – in other words, a graphical display in which you can identify the individual posts.  Click on “Grab Post” to snap to the post you want to adjust.  Use the cursor arrows to move from post to post.  To release the post, click again on “GRAB POST” and the cursor will release the post.  Be sure to intermittently toggle the graphical display between Off/Limited at View 1 to verify that you are “on the ground”.  You can also use the “snap to ground” button on the cursor to quickly move the post to ground.  Visually verify that the post was moved to ground.  Don’t just rely on the software.
+
+***Area Editing*** – Use this editing feature to adjust the elevation for a group of posts. There are many available functions within this edit feature. Below are 3 of the most commonly used.
+
+Press the icon indicated below from the ITE Toolbar: Using the
+TopoMouse, draw a polygon around the area to be edited.
+
+![](media/image461.png) 
+
+![](media/image462.png) 
+
+This area editor is great for spikes (where one or more posts are obviously off of the ground and the surrounding posts are generally on the ground).  Just draw a polygon around the spike and the software will interpolate the elevation of the posts inside the polygon from those directly outside of the polygon.  However, this editor rarely works against the outer edge of the DTM.
+
+![](media/image463.png) Use this area editor whenever a general smoothing of an area of post elevations is desired.  It works well when the posts are generally close to the ground, but there is artificial noise.  Use the “Redo” button for as many repetitions as desired.  This is a good follow up to an “Interpolate_1st_order” area edit.  However, if your post are “off the ground” to begin with, this area editor isn’t the best choice.
+
+![](media/image464.png) This is a great area editor when it works.  It systematically moves through each post within the delineated polygon and snaps it to ground. Beware! Save your edits prior to using this editor, because you cannot undo your edits – sometimes spikes are introduced!  Only use this for small area edits.  ITE will crash if you draw a polygon that is too large.
+
+***Geomorphic Editing*** – Use this editing feature to adjust the
+elevation for a group of posts along ridgelines, within depressions, and along slopes. It also works within crater walls and along the crater rim. With this editor, you are essentially drawing a line along the face of a feature with the goal of changing the elevation of posts within a defined (interpolation) distance on either side of the line.
+
+![](media/image465.png)
+
+Press the icon indicated below from the ITE
+Toolbar:
+
+![](media/image466.png) The most commonly used Algorithm with this editor is “Uniform Slope”.  Set the “Interpolation Distance” by first estimating the distance based on the resolution of the DTM to be edited (For HiRISE DTMs use 1 – 5 M, MER MI DTMs require a much smaller distance).  Then, using trial-and-error, find the best distance for the type of feature that you are editing.  Generally, along the sides of slopes, a greater Interpolation Distance works well, while along a crest or ridge line, a narrower, or smaller distance is used.  Be sure to toggle between Limited/Off for the graphics display to make sure that the posts (as displayed by contours) are on the ground.
+
+***UNDO*** The button indicated below allows one “undo” following the execution of any edit except the “Snap\_to\_ground” area edit. Use this if any edit function produces unexpected and undesired results! But remember that you can only “back-up” once.
+
+![](media/image467.png)
+
+***Editing Using a Triangulated Irregular Network (TIN)*** A special
+editing function is accessed by clicking on the indicated icon. This
+edit feature allows the user to use TIN tools to edit a delineated
+area within a DTM/GRID. Remember that the DTMs normally produced for
+editing are in a GRID format, meaning that the posts are in a
+regularly spaced grid pattern. A TIN is an irregularly spaced
+framework of posts. Unique editing tools are available once a defined area is temporarily converted into a TIN. Use this edit feature for terrain that is complicated and requires high DTM accuracy.
+
+![](media/image468.png) TIN editing mouse button functions to remember:Toggle cursor and delineate a polygon (left mouse button).Accept polygon (right mouse button) to start the area tool.Pick/Move Post = Left mouse buttonDelete Post = Middle mouse buttonNew Post = Right mouse button
+
+The first step is to click the highlighted icon. The following window will open. Draw a polygon around an area to be edited, as requested.
+
+![](media/image470.png)
+
+Once the delineated area has been converted into a TIN, the other edit functions describe above are available for use. Post editing is
+especially useful here. One option is to set the DTM graphic preferences to a mesh to see the posts and TIN structure easily. TIN based editing functions are flexible and powerful.
+
+<a name="faq"></a>
+
+##23.7\. FAQ
+1. What should I do when it appears that the edit function I have
+selected isn’t doing anything?
+
+	First make sure that you closed the edit polygon (area edits) or
+completed your line drawn (geomorphic editor). Then make sure that the edit settings are reasonable for the DTM you are currently working on. Is the Interpolation Distance defined in the geomorphic editing window entered correctly? If everything appears to be set up correctly, close the editor and re-open it. Sometimes ITE gets “stuck” and needs to be restarted.
+
+2. I can’t get ITE to open. The Menu button for ITE is grayed out and nothing happens when I click it.
+
+	Make sure that you have opened `Load Images`. From the `Load Images` window, correctly select both images, and press “Load”. ITE can’t be initialized without images loaded in View 1.<a name="generateorthorectifiedimages"></a>
+
+# 24\. Generate Orthorectified Images
+
+For HiRISE, it is useful to generate an orthoimage of each image in the
+stereo pair at both (a) 1 m resolution, exactly matching the DTM, and
+(b) 0.25 m resolution to preserve the maximum information in the images.
+
+We use the controlled images (not the epipolar rectified images with `_r`
+and `_l` extensions), *without enhancements*, as input for
+orthorectification.
+
+<a name="moveordeleteenhancementfiles"></a>
+
+## 24.1\. Move or Delete Enhancement Files
+
+1.  Make sure there are no image enhancement files associated with the
+    input image in the project data directory before proceeding.
+    Enhancement files are stored in the Project’s data folder
+    (i.e., `D:\\DATA\\<ProjectName>`) and have an extension of .enh.
+    
+    a.  If there are enhancement files, delete them or move them
+        somewhere else temporarily.
+
+    b.  We do this because image brightness/contrast adjustments in the
+        enhancement files will be applied to the orthorectified image
+        upon creation. We are keeping track of the stretch to 8-bit when
+        processing HiRISE images for SOCET SET import so that we can get
+        back to radiometric values if needed. Appling an arbitrary
+        stretch through enhancement files will defeat this purpose.
+
+
+<a name="runcalcorthoboundary"></a>
+
+## 24.2\. Run Calc Ortho Boundary
+
+So that a 1:1 correspondence between the DTM and the 1 m orthoimages is
+maintained in software packages such as ISIS and Photoshop, we run “calc
+Ortho Boundary” to calculate Lower Left and Upper Right georeferencing
+corner coordinates to be used as input for orthophoto generation.
+
+1.  From the SOCET SET menu bar, select `USGS Tools > Calc
+    Ortho Boundary`.
+
+    ![](media/image471.png)
+
+2.  If the project file listed in the Project File field is correct,
+    check the box next to the Project File field to confirm it.
+    Otherwise, press the `Project File…` button to bring up the list of
+    projects and select the project from the list.
+
+    ![](media/image472.png)
+
+3.  The path listed in the DEM Path field should be the path to the
+    current project’s data folder. If the path is correct, check the box
+    next to the DEM Path field to confirm it. Otherwise, press `DEM
+    Path…`, and navigate to the project’s data folder to select it.
+
+    ![](media/image473.png)
+
+4.  Upon confirming the DEM Path, the available DTMs in the project will
+    be listed. Select the final edited version of the DTM by clicking on
+    its check box twice. Then press `Execute`.
+
+    ![](media/image474.png)
+
+5.  Close the Command Prompt Window that came up.
+
+    ![](media/image475.png)
+
+6.  The results of Calc Ortho Boundary is written to a log file in the
+    project’s data folder. The log name is of the
+    form `calcOrthoBdry_<the_input_DTM_name>.log`.
+
+    ![](media/image476.png)
+
+<a name="orthophotogeneration"></a>
+
+## 24.3\. Orthophoto Generation
+
+> Note: Generation of 1 m orthoimages takes 1 to 2 hours. Generation of
+> 0.25 m orthoimages can take up to 12 hours each. (These time estimates
+> are based on the current processors configuration at the Planetary
+> Photogrammetry Facility.) **For Guest Facility Users or Astrogeology
+> staff, doing production work, see Appendix: A-5.3 Orthophoto
+> GenerationBatch Processing for how to run Orthophoto in batch.**
+
+From the SOCET SET menu bar, select `Products > Orthophoto
+Generation`.
+
+![](media/image477.png)
+
+<a name="starttab"></a>
+
+### 24.3.1\. Start Tab
+
+1.  In the Start Tab, make sure Task is set to Orthphoto.
+
+    ![](media/image478.png)
+
+<a name="inputtab"></a>
+
+### 24.3.2\. Input Tab
+
+1.  Press the `Input` tab.
+
+    ![](media/image479.png)
+
+2.  Press the button next to the `Primary Image` field.
+
+    ![](media/image480.png)
+
+3.  In the pop-up window, select the image to orthorectify. Then
+    press `OK`. Do not select the epipolar rectified images.
+
+    ![](media/image481.png)
+
+4.  Press the radio button for `Use DTM`. Then, from the list of
+    `Available` DTMs, move the final (edited) DTM to the `Selected` list
+    via the arrow button.
+
+    ![](media/image482.png)
+
+<a name="outputtab"></a>
+
+### 24.3.3\. Output Tab
+
+1.  Press the `Output` tab.
+
+    ![](media/image483.png)
+
+2.  Bring up a Windows/File Explorer window. Navigate to
+    `D:\\DATA\\<ProjectName>` and open
+    `calcOrthoBdry_<DTMname>.log` with a text editor.
+
+    ![](media/image484.png)
+
+3.  In the Output Boundary Section of the Orthophoto window:
+
+    a.  Turn on radio button LL-UR in the Output Boundary section.
+
+    b.  Then copy-and-paste the LL and UR coordinates from
+        `calcOrthoBdry_<DTMname>.log` into the LL and UR boxes. Do
+        not press “Update” after entering LL and UR coordinates.
+
+	> Note: You only need to copy-and-paste the LL and UR coordinates
+	  once…the values will hold for multiple orthophoto setups.
+
+	![](media/image485.png)
+
+4.   In the Output Options Section:
+
+    a.  Change the default `Name` of the orthoimage from
+        `<image>_o` to `<image>_1m_o` or
+        `<image>_25cm_o`, as appropriate.
+
+    b.  Make sure the `Location` is set to the project’s image location,
+
+    c.  Use the drop down arrow to set `Format` to Vitec.
+
+    > Note: We’ve had problems with TIFF-Tiled format when
+        orthorectifying large images.
+
+    d.  Type in the `GSD` (ground sample distance) of the desired
+        resolution (e.g., 1 m or 0.25 m). Then press the enter key.
+
+       	![](media/image486.png)
+
+<a name="optionstab"></a>
+
+### 24.3.4\. Options Tab
+
+
+1.  Press the `Options` tab.
+
+    ![](media/image487.png)
+
+2.  In the Options Section:
+
+    a.  Check the boxes for:
+
+       i.  Create World File.
+
+       ii. Create Ortho Info File.
+
+       iii. Auto Minify.
+
+    b.  Set the Background Color to Black: Click on box displaying
+        background color to cycle through color options.
+
+       ![](media/image488.png)
+
+<a name="runorthophoto"></a>
+
+### 24.3.5\. Run Orthophoto
+
+1.  Press `Start` at the bottom of the Orthophoto window.
+
+    ![](media/image489.png)
+
+2.  **Go To 23.3.2 Orthophoto Generation, and repeat the steps for
+    next orthoimage.**
+
+3.  Close the Orthophoto Products window when all orthoimages
+    are generated.<a name="exportdtmsandorthoimages"></a>
+
+#25\. Export DTMs and Orthoimages
+
+<a name="briefoverview"></a>
+
+## 25.1\. Brief Overview
+
+Exporting DTMs and Orthoimages is a two step process:
+
+1.  First we run utilities/programs on the SOCET SET workstations to
+    convert SOCET SET file formats to raw binary files and build
+    corresponding ISIS3 scripts. All raw binary files and ISIS3 scripts
+    are placed in
+    folder `D:\\DATA\\<ProjectName>\\Output_Products`.
+
+2.  Then we copy the entire
+    `D:\\DATA\\<ProjectName>\\Output_Products` folder to an ISIS3
+    processing machine, where the scripts are executed to generate the
+    ISIS3 cubes.
+
+<a name="exportdtms"></a>
+
+## 25.2\. Export DTMs
+
+
+1.  From the SOCET Set menu bar, select `USGS Tools > Exports > Export DEM to ISIS`.
+
+    ![](media/image490.png)
+
+2.  Press `Project File`.
+
+    ![](media/image491.png)
+
+3.  In the Open window, navigate to the main SOCET SET DATA folder
+    (`D:\\DATA`), select file `<ProjectName>.prj`, and then
+    press “Open”.
+
+    ![](media/image492.png)
+
+4.  Select DTM(s) to export. Either:
+
+    a.  Press `Select All` if you wish to export all DTMs, or
+
+    b.  Double click on the check box for each DTM you wish to export.
+
+       ![](media/image493.png)
+
+5.  Press `Execute`.
+
+    ![](media/image494.png)
+
+6.  A Command Prompt window will pop-up. Upon completion of the program,
+    close the Command Prompt window.
+
+	![](media/image495.png)
+
+<a name="exportorthoimages"></a>
+
+## 25.3\. Export Orthoimage(s)
+
+1.  From the SOCET Set menu bar, select `USGS Tools > Exports >
+    Export Orthos to ISIS`.
+
+    ![](media/image496.png)
+
+2.  Press `Project File`.
+
+    ![](media/image497.png)
+
+3.  In the Open window, navigate to the main SOCET SET DATA folder
+    (D:\\DATA), select file <ProjectName>.prj, and then
+    press `Open`.
+
+    ![](media/image498.png)
+
+4.  Select Orthoimages to export (these will have the \_o suffix):
+    double click on the check box for each Orthoimage you wish
+    to export.
+
+    ![](media/image499.png)
+
+5.  Press `Execute`.
+
+    ![](media/image500.png)
+
+6.  A Command Prompt window will pop-up. Upon completion of the program,
+    close the Command Prompt window.
+
+	![](media/image501.png)
+
+<a name="transferfilestoisisprocessingmachine"></a>
+
+## 25.4\. Transfer Files to ISIS Processing Machine
+
+Using Windows/File Explorer, copy the
+`<data_path>\\<ProjectName>\\Output_Products` folder to a
+shared network drive. Place `Output_Products` in the `<ProjectName>`
+working directory/folder on the ISIS machine.
+
+<a name="filetransferforusgsastrogeologyguestfacilityusers"></a>
+
+### 25.4.1\. File Transfer for USGS Astrogeology Guest Facility Users
+
+1.  Bring up Windows Explorer and navigate
+    to `D:\\DATA\\<ProjectName>`.
+
+2.  Bring up a second Window Explorer window, and navigate
+    to `Z:\\<ProjectName>`.
+
+3.  Copy the entire `Output_Products` folder from
+    `D:\\DATA\\<ProjectName>` to `Z:\\<ProjectName>`.
+
+    ![](media/image502.png)
+
+<a name="generateisis3cubes"></a>
+
+## 25.5\. Generate ISIS3 Cubes
+
+1.  Log onto the ISIS Processing (UNIX) Machine. For Guest Facility
+    Users, log onto astrovm-guest (see 1 Guest Facility Log On Procedure
+    for details.)
+
+2.  In the Unix window, change directory into the
+    `<ProjectName>/Output_Products` directory.
+
+	*Unix Command for Guest Facility Users is:*
+
+		$ cd <ProjectName>/Output_Products
+
+	*Unix Command for Astro Employees is:*
+
+		$ cd <path_to_ProjectName>/Output_Products
+
+3.  Run dos2unix on the scripts to update linefeed/carriage-return
+    differences between Windows and UNIX. Use the wildcard (\*) to
+    update all scripts with one command, as follows:
+
+		$ dos2unix \*.sh
+
+4.  Run `setisis` to initiate ISIS, as follows:
+
+		$ setisis isis3
+
+5.  Use the source command to execute each script. Wildcarding does not
+    work with source, so use awk to generate a script to source all the
+    dem- and ortho-to-isis scripts “automatically. The commands are:
+
+    	$ ls \*.sh | awk ‘{print “source”,\$1}’ > generate_cubes.script
+		$ source generate\_cubes.script<a name="conversionofisis3cubetoarccompatibleformats"></a>
 
 # 26\. Conversion of ISIS3 Cube to ARC Compatible Formats
+
+<a name="coordinatesystemcompatibilityrequirementsforarcmap"></a>
+
+## 26.1\. Coordinate System Compatibility Requirements for ArcMap
+
+1.  **For Mars**: when working in a Geographic project, the native SOCET
+    SET files are in the ographic latitude, +E longitude system. To use
+    the most widely used coordinate system for Mars (East longitude and
+    planetocentric latitude), use the standard ISIS3 cubes exported from
+    SOCET SET (not the cubes with the `SS_` prefix)
+
+2.  ArcMap expects positive East longitude coordinates, but some
+    planetary bodies have positive West longitude definitions as per
+    the IAU. The SOCET SET to ISIS export software maintains the IAU
+    standards on longitude direction. To insure ArcMap 10+ will ingest
+    both positive East or positive West defined cubes correctly, the
+    `CENTER_LONGITUDE` on the ISIS cubes are set to 0.0.
+
+    Geographic projects in SOCET SET produce Equi-Rectangular map
+    projected DTMs and Orthoimages. For the Equi-Rectangular map
+    projection, changing the `CENTER_LONGITUDE` value will not require a
+    resampling of the DTMs and Orthoimages. It only translates the
+    x-coordinates of the Equi-Rectangular map projection coordinates.
+
+<a name="isis3cubescompatiblewitharcmap10+"></a>
+
+## 26.2\. ISIS3 Cubes Compatible with ArcMap 10+
+
+**The good news is that ArcMap version 10+ will directly load ISIS3
+map-projected cubes, so conversion of file formats is no longer
+required!**
+
+<a name="conversiontogeotiff"></a>
+
+## 26.3\. Conversion to GeoTiff
+
+SOCET Set has an export tool to output DTMs and images as GeoTiff
+images, however, it does not cover planetary images correctly (the
+GeoTiff header out of SOCET SET is incomplete.)
+
+To generate GeoTiff images and DTMs, start with the ISIS3 cube as input,
+and run `hi_isis2geotiff.pl` as follows:
+
+  1.  To convert an ortho image, enter the following on the command line:
+
+	    $ hi_isis2geotiff.pl -ortho <ortho.cub>;
+
+  2.  To convert a DTM, enter the following on the command line:
+
+    	$ hi\_isis2geotiff.pl -dem <DTM.cub>
+
+<a name="conversiontojp2"></a>
+
+## 26.4\. Conversion to JP2
+
+To convert ISIS3 Orthoimage (8 bit cube) to 8-bit JPEG 2000 file: only
+one extension is allowed in the input cube name (this is a GDAL PCI Aux
+format issue), so if two extensions exist e.g.,
+`PSP_00XXXX_XXXX_1m_o.isis3.cub`, then
+
+  1.  First rename the cube as follows:
+
+		$ mv <image_id>_1m_o.isis3.cub <image_id>_1m_o_isis3.cub
+
+  2.  Then run `isis3gdal_jp2.pl` as follows:
+
+    	$ isis3gdal_jp2.pl <input>.cub <output>.jp2

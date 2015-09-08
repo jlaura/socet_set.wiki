@@ -141,8 +141,7 @@ The first step is to click the highlighted icon. The following window will open.
 Once the delineated area has been converted into a TIN, the other edit functions describe above are available for use. Post editing is
 especially useful here. One option is to set the DTM graphic preferences to a mesh to see the posts and TIN structure easily. TIN based editing functions are flexible and powerful.
 
-##FAQ’s
-
+##FAQ
 1. What should I do when it appears that the edit function I have
 selected isn’t doing anything?
 
