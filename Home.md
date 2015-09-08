@@ -7,7 +7,8 @@ Astrogeology Science Center, USGS, for stereo processing using planetary stereo 
 * This tutorial
 * ISIS installed and operational on home computers
 * SOCET SET®
-All these files will be placed at this github site and is publicly accessible.
+
+All these files will be placed at this [github site](https://github.com/USGS-Astrogeology/socet_set) and is publicly accessible.
 
 This tutorial represents presentations from latest training workshops on SOCET SET® processing for Planetary Stereo Imagery. The presentation file supplements this tutorial by providing some background on Astrogeology’s photogrammetric processing methodologies, as well as helpful tips. The intended audience for this tutorial is threefold. First, we have collected much of this information in our efforts to support colleagues who have set up digital photogrammetric workstations at their home institutions with the goal of using them for topographic mapping with planetary stereo imagery such as HiRISE images. Second, this document forms the basis of the preliminary training we provide to scientists who come to Flagstaff to use the Planetary Photogrammetry Guest Facility established by the USGS and the NASA Planetary Geology and Geophysics and Planetary Major Equipment Programs in 2009. Third, this tutorial is also used as training tool a for Astrogeology Science Center members. 
 
